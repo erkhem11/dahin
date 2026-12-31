@@ -51,12 +51,19 @@ describe("Hindi", () => {
     ["hoon", "hun"],
     ["woh", "voh"],
     ["yeh", "yah"],
+    ["ye", "yah"],
+    ["vo", "vah"],
+    ["wo", "vah"],
     ["voh", "vah"],
     ["nahi", "nahin"],
     ["nahee", "nahin"],
   ])("%s and %s are the same word", (a, b) => {
     expect(isRight("hindi", a, b)).toBe(true);
     expect(isRight("hindi", b, a)).toBe(true);
+  });
+
+  test("a common spelling needs no correction", () => {
+    expect(checkAnswer("hindi", "wo", ["vah"])).toEqual({ correct: true, showSpelling: false });
   });
 
   test("main (I) and mein (in) stay different", () => {
@@ -73,6 +80,20 @@ describe("Arduino", () => {
   test("ignores spacing, capitals and the last semicolon", () => {
     expect(isRight("arduino", "digitalwrite( 13,HIGH )", "digitalWrite(13, HIGH);")).toBe(true);
     expect(isRight("arduino", "x=5", "x = 5;")).toBe(true);
+  });
+
+  test.each([
+    ["capitals", "digitalwrite(13, HIGH);"],
+    ["brackets", "digitalWrite 13, HIGH;"],
+    ["commas", "digitalWrite(13 HIGH);"],
+  ])("different %s are right, but the spelling is shown", (_name, typed) => {
+    const result = checkAnswer("arduino", typed, ["digitalWrite(13, HIGH);"]);
+    expect(result).toEqual({ correct: true, showSpelling: true });
+  });
+
+  test("spaces and the last semicolon need no correction", () => {
+    const result = checkAnswer("arduino", " digitalWrite( 13,HIGH ) ", ["digitalWrite(13, HIGH);"]);
+    expect(result).toEqual({ correct: true, showSpelling: false });
   });
 
   test.each([

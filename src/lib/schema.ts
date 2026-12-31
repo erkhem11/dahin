@@ -4,6 +4,8 @@ const MAX_LESSON_CHARS = 100_000;
 
 const text = z.string().trim().min(1, "must not be empty").max(5_000, "is too long");
 
+const id = z.string().max(60).regex(/^[a-z0-9-]+$/, "use only a-z, 0-9 and hyphens");
+
 const wordSchema = z.object({
   term: text, // French nouns include the article: "une pomme"
   meaning: text,
@@ -23,10 +25,16 @@ const tableSchema = z
 
 const exampleSchema = z.object({ text, meaning: text });
 
+const questionBase = {
+  id, // unique in the lesson, because progress is saved under it
+  prompt: text,
+  code: text.optional(),
+};
+
 const choiceSchema = z
   .object({
+    ...questionBase,
     kind: z.literal("choice"),
-    prompt: text,
     options: z.array(text).min(2).max(6),
     answer: text,
     explanation: text,
@@ -41,8 +49,8 @@ const choiceSchema = z
   });
 
 const typeSchema = z.object({
+  ...questionBase,
   kind: z.literal("type"),
-  prompt: text,
   answer: text,
   alsoAccept: z.array(text).default([]),
   explanation: text,
@@ -50,8 +58,8 @@ const typeSchema = z.object({
 
 const buildSchema = z
   .object({
+    ...questionBase,
     kind: z.literal("build"),
-    prompt: text,
     tiles: z.array(text).min(2).max(20), // may include extra, wrong tiles
     answer: z.array(text).min(2),
     explanation: text,
@@ -66,6 +74,8 @@ function hasAllTiles(tiles: string[], answer: string[]): boolean {
   return answer.every((tile) => count(answer, tile) <= count(tiles, tile));
 }
 
+const questionSchema = z.discriminatedUnion("kind", [choiceSchema, typeSchema, buildSchema]);
+
 const pageSchema = z.object({
   title: text,
   text,
@@ -73,19 +83,33 @@ const pageSchema = z.object({
   tables: z.array(tableSchema).default([]),
   examples: z.array(exampleSchema).default([]),
   code: text.optional(),
-  questions: z.array(z.discriminatedUnion("kind", [choiceSchema, typeSchema, buildSchema])).min(1),
+  questions: z.array(questionSchema).min(1),
 });
 
 export const subjectSchema = z.enum(["arduino", "french", "hindi"]);
 
-export const lessonSchema = z.object({
-  id: z.string().max(60).regex(/^[a-z0-9-]+$/, "use only a-z, 0-9 and hyphens"),
-  subject: subjectSchema,
-  title: text,
-  pages: z.array(pageSchema).min(1).max(20),
-});
+export const lessonSchema = z
+  .object({
+    id,
+    subject: subjectSchema,
+    title: text,
+    pages: z.array(pageSchema).min(1).max(20),
+  })
+  .superRefine((lesson, context) => {
+    const seen = new Set<string>();
+    lesson.pages.forEach((page, p) => {
+      page.questions.forEach((question, q) => {
+        if (seen.has(question.id)) {
+          const path = ["pages", p, "questions", q, "id"];
+          context.addIssue({ code: "custom", path, message: `"${question.id}" is used twice` });
+        }
+        seen.add(question.id);
+      });
+    });
+  });
 
 export type Subject = z.infer<typeof subjectSchema>;
+export type Question = z.infer<typeof questionSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
 export type LessonResult = { ok: true; lesson: Lesson } | { ok: false; error: string };
 

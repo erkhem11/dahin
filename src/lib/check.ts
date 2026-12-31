@@ -2,7 +2,7 @@ import type { Subject } from "./schema";
 
 export type CheckResult = {
   correct: boolean;
-  showSpelling: boolean; // right, but the accents were missing or different
+  showSpelling: boolean; // right, but not written exactly like the answer
 };
 
 export function checkAnswer(subject: Subject, typed: string, accepted: string[]): CheckResult {
@@ -11,14 +11,21 @@ export function checkAnswer(subject: Subject, typed: string, accepted: string[])
   const matches = accepted.filter((option) => simplify(option) === answer);
   const correct = answer !== "" && matches.length > 0;
 
-  const exact = matches.some((option) => tidy(option) === tidy(typed));
-  return { correct, showSpelling: correct && subject === "french" && !exact };
+  const exact = matches.some((option) => exactForm[subject](option) === exactForm[subject](typed));
+  return { correct, showSpelling: correct && !exact };
 }
 
 const simplifiers: Record<Subject, (text: string) => string> = {
   arduino: simplifyArduino,
   french: simplifyFrench,
   hindi: simplifyHindi,
+};
+
+// If these differ, the answer is still right, but the app shows the correct spelling.
+const exactForm: Record<Subject, (text: string) => string> = {
+  arduino: (text) => text.replace(/\s/g, "").replace(/;$/, ""),
+  french: tidy,
+  hindi: simplifyHindi, // every accepted Hindi spelling is fine
 };
 
 // Ignore capitals, punctuation and extra spaces.
@@ -48,7 +55,13 @@ function simplifyArduino(text: string): string {
   return squeeze(code);
 }
 
-const HINDI_WORDS: Record<string, string> = { yeh: "yah", voh: "vah", nahi: "nahin" };
+const HINDI_WORDS: Record<string, string> = {
+  yeh: "yah",
+  ye: "yah",
+  voh: "vah",
+  vo: "vah", // also "wo", because w becomes v first
+  nahi: "nahin",
+};
 
 function simplifyHindi(text: string): string {
   return tidy(text).split(" ").map(simplifyHindiWord).join(" ");

@@ -2,14 +2,16 @@ import { describe, expect, test } from "vitest";
 import { readLesson } from "./schema";
 
 const choice = {
+  id: "led-mode",
   kind: "choice",
   prompt: "Which pin mode lights an LED?",
   options: ["INPUT", "OUTPUT"],
   answer: "OUTPUT",
   explanation: "The board sends power out.",
 };
-const typed = { kind: "type", prompt: "Set pin 13 high", answer: "digitalWrite(13, HIGH)", explanation: "HIGH is on." };
+const typed = { id: "pin-high", kind: "type", prompt: "Set pin 13 high", answer: "digitalWrite(13, HIGH)", explanation: "HIGH is on." };
 const build = {
+  id: "wait",
   kind: "build",
   prompt: "Wait one second",
   tiles: ["delay", "(1000)", "(1)"],
@@ -47,6 +49,12 @@ describe("good lessons", () => {
     expect(result).toMatchObject({ ok: true, lesson: { pages: [page] } });
   });
 
+  test("keeps the code of a question", () => {
+    const question = { ...choice, code: "digitalWrite(13, HIGH);" };
+    const result = readLesson(JSON.stringify(lessonWith(question)));
+    expect(result).toMatchObject({ ok: true, lesson: { pages: [{ questions: [question] }] } });
+  });
+
   test("accepts JSON wrapped in a sentence and a code block", () => {
     const pasted = "Here is it:\n```json\n" + JSON.stringify(lessonWith(choice)) + "\n```\nEnjoy!";
     expect(readLesson(pasted).ok).toBe(true);
@@ -82,6 +90,20 @@ describe("bad pasted lessons", () => {
 
   test("an unknown question kind", () => {
     expect(errorFor(lessonWith({ ...choice, kind: "speak" }))).toContain("questions 1 > kind");
+  });
+
+  test("a question without an id", () => {
+    expect(errorFor(lessonWith({ ...choice, id: undefined }))).toContain("questions 1 > id");
+  });
+
+  test("a question id with other characters", () => {
+    expect(errorFor(lessonWith({ ...choice, id: "Led mode" }))).toContain("use only a-z, 0-9 and hyphens");
+  });
+
+  test("the same question id on two pages", () => {
+    const lesson = lessonWith(choice);
+    const error = errorFor({ ...lesson, pages: [...lesson.pages, ...lesson.pages] });
+    expect(error).toBe('pages 2 > questions 1 > id: "led-mode" is used twice');
   });
 
   test("a lesson that is too big", () => {
