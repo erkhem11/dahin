@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { Lesson, Word } from "./schema";
-import { chooseMeaning, lessonQuestions, reviewQuestions, typeWord } from "./words";
+import { chooseMeaning, lessonQuestions, pageStep, reviewQuestions, typeWord } from "./words";
 
 const word = (id: string, meaning: string): Word => ({ id, term: `${id}!`, meaning, alsoAccept: [] });
 
@@ -26,11 +26,6 @@ describe("choosing a meaning", () => {
       expect(new Set(shown).size).toBe(4);
       expect(words.map((other) => other.meaning)).toEqual(expect.arrayContaining(shown));
     }
-  });
-
-  test("the right meaning is not always in the same place", () => {
-    const places = words.map((each) => options(lessonOf(...words), each).indexOf(each.meaning));
-    expect(new Set(places).size).toBeGreaterThan(1);
   });
 
   test("never shows the same meaning twice", () => {
@@ -63,4 +58,22 @@ test("words come before the page's own questions, with the same ids in lessons a
   const ids = ["word/a", "word/b", "q"];
   expect(lessonQuestions(lesson, page).map((question) => question.id)).toEqual(ids);
   expect(reviewQuestions("hindi", page).map((question) => question.id)).toEqual(ids);
+});
+
+describe("the steps of a lesson page", () => {
+  const page = lessonOf(word("a", "one"), word("b", "two")).pages[0]!;
+
+  test("shows the list until you press Test me", () => {
+    expect(pageStep(page, false, [])).toBe("list");
+  });
+
+  test("tests until every word is answered", () => {
+    expect(pageStep(page, true, [])).toBe("test");
+    expect(pageStep(page, true, ["word/a"])).toBe("test");
+    expect(pageStep(page, true, ["word/b", "word/a"])).toBe("questions");
+  });
+
+  test("a page without words starts with its questions", () => {
+    expect(pageStep({ ...page, words: [] }, false, [])).toBe("questions");
+  });
 });

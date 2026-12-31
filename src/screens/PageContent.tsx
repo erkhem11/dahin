@@ -1,5 +1,5 @@
 import { CircuitView } from "../circuits/CircuitView";
-import type { Page } from "../lib/schema";
+import type { Page, Word } from "../lib/schema";
 
 export function PageContent({ page }: { page: Page }) {
   return (
@@ -40,16 +40,18 @@ export function PageContent({ page }: { page: Page }) {
       )}
 
       {page.circuit && <CircuitView circuit={page.circuit} />}
-
-      {page.words.length > 0 && (
-        <ul>
-          {page.words.map((word) => (
-            <li key={word.id}>
-              <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>} {word.meaning}
-            </li>
-          ))}
-        </ul>
-      )}
     </>
+  );
+}
+
+export function WordList({ words }: { words: Word[] }) {
+  return (
+    <ul>
+      {words.map((word) => (
+        <li key={word.id}>
+          <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>} {word.meaning}
+        </li>
+      ))}
+    </ul>
   );
 }

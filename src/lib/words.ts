@@ -9,6 +9,15 @@ export function lessonQuestions(lesson: Lesson, page: Page): Question[] {
   return [...page.words.map((word) => chooseMeaning(lesson, word)), ...page.questions];
 }
 
+export type PageStep = "list" | "test" | "questions";
+
+// First the word list, then the word questions without it, then the page's own questions.
+export function pageStep(page: Page, testStarted: boolean, answered: string[]): PageStep {
+  const wordsDone = page.words.every((word) => answered.includes(wordQuestionId(word)));
+  if (wordsDone) return "questions";
+  return testStarted ? "test" : "list";
+}
+
 // In a review: type each word yourself.
 export function reviewQuestions(subject: Subject, page: Page): ShownQuestion[] {
   return [...page.words.map((word) => typeWord(subject, word)), ...page.questions];
@@ -20,7 +29,7 @@ export function chooseMeaning(lesson: Lesson, word: Word): Question {
     id: wordQuestionId(word),
     kind: "choice",
     prompt: `What does "${word.term}" mean?`,
-    options: options.sort(), // so the right one is not always first
+    options, // the screen shuffles them
     answer: word.meaning,
     explanation: explain(word),
   };

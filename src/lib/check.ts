@@ -67,13 +67,18 @@ const HINDI_WORDS: Record<string, string> = {
   voh: "vah",
   vo: "vah", // also "wo", because w becomes v first
   nahi: "nahin",
+  hu: "hun", // "hoon" becomes "hun" first
+  pe: "par",
+  mai: "main",
+  me: "mein",
 };
 
 function simplifyHindi(text: string): string {
-  return tidy(text).split(" ").map(simplifyHindiWord).join(" ");
+  const words = tidy(text).split(" ").map(simplifyHindiWord).join(" ");
+  return words.replace(/\bap (ka|ki)\b/g, "ap$1"); // "aap ka" is also written "aapka"
 }
 
-// "main" and "mein" stay different because no rule here touches "ai" or "ei".
+// "main" and "mein" stay different because no rule here turns "ai" into "ei".
 function simplifyHindiWord(word: string): string {
   const simple = word
     .replace(/aa/g, "a")

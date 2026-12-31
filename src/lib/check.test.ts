@@ -70,6 +70,12 @@ describe("Hindi", () => {
     ["voh", "vah"],
     ["nahi", "nahin"],
     ["nahee", "nahin"],
+    ["hu", "hoon"],
+    ["pe", "par"],
+    ["mai", "main"],
+    ["me", "mein"],
+    ["aap ka", "aapka"],
+    ["aap ki", "aapki"],
   ])("%s and %s are the same word", (a, b) => {
     expect(isRight("hindi", a, b)).toBe(true);
     expect(isRight("hindi", b, a)).toBe(true);
@@ -77,6 +83,28 @@ describe("Hindi", () => {
 
   test("a common spelling needs no correction", () => {
     expect(checkAnswer("hindi", "wo", ["vah"])).toEqual({ correct: true, showSpelling: false });
+  });
+
+  test.each([
+    ["mai Sam hu", "Main Sam hoon."],
+    ["kitab mez pe hai", "Kitaab mez par hai."],
+    ["chabi kamre me hai", "Chaabi kamre mein hai."],
+    ["aap ka naam kya hai", "Aapka naam kya hai?"],
+  ])("accepts the sentence %s", (typed, answer) => {
+    expect(isRight("hindi", typed, answer)).toBe(true);
+  });
+
+  test("aap kahaan is not joined like aap ka", () => {
+    expect(isRight("hindi", "aapkahaan se hain", "Aap kahaan se hain?")).toBe(false);
+  });
+
+  test.each([
+    ["mai", "mein"],
+    ["me", "main"],
+    ["ghar main", "ghar mein"],
+    ["ho", "hoon"],
+  ])("%s is not %s", (typed, answer) => {
+    expect(isRight("hindi", typed, answer)).toBe(false);
   });
 
   test("main (I) and mein (in) stay different", () => {

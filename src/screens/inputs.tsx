@@ -1,10 +1,13 @@
 import { useId, useState } from "react";
+import { shuffle } from "../lib/shuffle";
 
 type ChoiceProps = { options: string[]; given: string; onChange: (option: string) => void };
 
 export function ChoiceInput({ options, given, onChange }: ChoiceProps) {
   const name = useId();
-  return options.map((option) => (
+  // Shuffled once, when the question opens, so options do not move while you answer.
+  const [shuffled] = useState(() => shuffle(options));
+  return shuffled.map((option) => (
     <label key={option} className="option">
       <input
         type="radio"

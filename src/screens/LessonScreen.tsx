@@ -2,8 +2,7 @@ import { useState } from "react";
 import type { Lesson } from "../lib/schema";
 import { lessonQuestions } from "../lib/words";
 import { FocusHeading } from "./FocusHeading";
-import { PageContent } from "./PageContent";
-import { QuestionView } from "./QuestionView";
+import { LessonPage } from "./LessonPage";
 
 type Props = { lesson: Lesson; onFinish: () => void; onLeave: () => void };
 
@@ -26,16 +25,12 @@ export function LessonScreen({ lesson, onFinish, onLeave }: Props) {
       {lesson.pages.map((lessonPage, index) => (
         <section key={index} hidden={index !== current}>
           {index === current && <FocusHeading>{lessonPage.title}</FocusHeading>}
-          <PageContent page={lessonPage} />
-          <h2>Questions</h2>
-          {lessonQuestions(lesson, lessonPage).map((question) => (
-            <QuestionView
-              key={question.id}
-              subject={lesson.subject}
-              question={question}
-              onAnswer={() => setAnswered((ids) => [...ids, question.id])}
-            />
-          ))}
+          <LessonPage
+            lesson={lesson}
+            page={lessonPage}
+            answered={answered}
+            onAnswer={(id) => setAnswered((ids) => [...ids, id])}
+          />
         </section>
       ))}
 
