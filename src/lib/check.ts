@@ -15,6 +15,12 @@ export function checkAnswer(subject: Subject, typed: string, accepted: string[])
   return { correct, showSpelling: correct && !exact };
 }
 
+// The accepted answer that the typed text matched, to show its correct spelling.
+export function matchedAnswer(subject: Subject, typed: string, accepted: string[]): string | undefined {
+  const simplify = simplifiers[subject];
+  return accepted.find((option) => simplify(option) === simplify(typed));
+}
+
 const simplifiers: Record<Subject, (text: string) => string> = {
   arduino: simplifyArduino,
   french: simplifyFrench,

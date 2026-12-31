@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { checkAnswer, type CheckResult } from "../lib/check";
+import { checkAnswer, matchedAnswer, type CheckResult } from "../lib/check";
 import type { Question, Subject } from "../lib/schema";
 import { BuildInput, ChoiceInput, TypeInput } from "./inputs";
+
+type TypeQuestion = Extract<Question, { kind: "type" }>;
 
 type Props = {
   subject: Subject;
@@ -67,7 +69,7 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
             {(!result.correct || result.showSpelling) && (
               <>
                 <p>{result.correct ? "Correct spelling:" : "Answer:"}</p>
-                <pre>{answerText(question)}</pre>
+                <pre>{result.correct ? correctSpelling(subject, question, given) : answerText(question)}</pre>
               </>
             )}
             <p>{question.explanation}</p>
@@ -90,9 +92,18 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
 
 function checkQuestion(subject: Subject, question: Question, given: string): CheckResult {
   if (question.kind === "type") {
-    return checkAnswer(subject, given, [question.answer, ...question.alsoAccept]);
+    return checkAnswer(subject, given, acceptedAnswers(question));
   }
   return { correct: given === answerText(question), showSpelling: false };
+}
+
+function acceptedAnswers(question: TypeQuestion): string[] {
+  return [question.answer, ...question.alsoAccept];
+}
+
+function correctSpelling(subject: Subject, question: Question, given: string): string {
+  if (question.kind !== "type") return answerText(question);
+  return matchedAnswer(subject, given, acceptedAnswers(question)) ?? question.answer;
 }
 
 function answerText(question: Question): string {

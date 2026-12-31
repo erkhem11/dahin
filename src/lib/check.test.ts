@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkAnswer } from "./check";
+import { checkAnswer, matchedAnswer } from "./check";
 import type { Subject } from "./schema";
 
 const isRight = (subject: Subject, typed: string, answer: string) =>
@@ -16,6 +16,19 @@ describe("all subjects", () => {
 
   test("accepts any of the listed answers", () => {
     expect(checkAnswer("hindi", "vah", ["yah", "vah"]).correct).toBe(true);
+  });
+});
+
+describe("the spelling to show", () => {
+  const accepted = ["digitalWrite(13, LOW);", "digitalWrite(LED_BUILTIN, LOW);"];
+
+  test("is the accepted answer that was matched, not always the first", () => {
+    expect(matchedAnswer("arduino", "digitalwrite(led_builtin, low)", accepted)).toBe(accepted[1]);
+    expect(matchedAnswer("arduino", "digitalwrite(13, low)", accepted)).toBe(accepted[0]);
+  });
+
+  test("is undefined when nothing matches", () => {
+    expect(matchedAnswer("arduino", "delay(5)", accepted)).toBeUndefined();
   });
 });
 
