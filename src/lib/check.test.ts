@@ -1,0 +1,86 @@
+import { describe, expect, test } from "vitest";
+import { checkAnswer } from "./check";
+import type { Subject } from "./schema";
+
+const isRight = (subject: Subject, typed: string, answer: string) =>
+  checkAnswer(subject, typed, [answer]).correct;
+
+describe("all subjects", () => {
+  test("ignores capitals, extra spaces and punctuation", () => {
+    expect(isRight("french", "  JE   suis étudiant! ", "Je suis étudiant.")).toBe(true);
+  });
+
+  test("an empty answer is wrong", () => {
+    expect(isRight("french", " ?! ", "un")).toBe(false);
+  });
+
+  test("accepts any of the listed answers", () => {
+    expect(checkAnswer("hindi", "vah", ["yah", "vah"]).correct).toBe(true);
+  });
+});
+
+describe("French", () => {
+  test("missing accents are right, but the spelling is shown", () => {
+    expect(checkAnswer("french", "etre", ["être"])).toEqual({ correct: true, showSpelling: true });
+  });
+
+  test("the exact spelling needs no correction", () => {
+    expect(checkAnswer("french", "Être", ["être"])).toEqual({ correct: true, showSpelling: false });
+  });
+
+  test("the same accent typed as two characters is still exact", () => {
+    const twoCharacters = "être".normalize("NFD");
+    expect(checkAnswer("french", twoCharacters, ["être"]).showSpelling).toBe(false);
+  });
+
+  test("a wrong or missing article is wrong", () => {
+    expect(isRight("french", "une pomme", "une pomme")).toBe(true);
+    expect(isRight("french", "un pomme", "une pomme")).toBe(false);
+    expect(isRight("french", "pomme", "une pomme")).toBe(false);
+  });
+
+  test("curly and straight apostrophes match", () => {
+    expect(isRight("french", "j’ai", "j'ai")).toBe(true);
+  });
+});
+
+describe("Hindi", () => {
+  test.each([
+    ["naam", "nam"],
+    ["meree", "meri"],
+    ["hoon", "hun"],
+    ["woh", "voh"],
+    ["yeh", "yah"],
+    ["voh", "vah"],
+    ["nahi", "nahin"],
+    ["nahee", "nahin"],
+  ])("%s and %s are the same word", (a, b) => {
+    expect(isRight("hindi", a, b)).toBe(true);
+    expect(isRight("hindi", b, a)).toBe(true);
+  });
+
+  test("main (I) and mein (in) stay different", () => {
+    expect(isRight("hindi", "main", "mein")).toBe(false);
+    expect(isRight("hindi", "mein", "main")).toBe(false);
+  });
+
+  test("hai and hain stay different", () => {
+    expect(isRight("hindi", "hai", "hain")).toBe(false);
+  });
+});
+
+describe("Arduino", () => {
+  test("ignores spacing, capitals and the last semicolon", () => {
+    expect(isRight("arduino", "digitalwrite( 13,HIGH )", "digitalWrite(13, HIGH);")).toBe(true);
+    expect(isRight("arduino", "x=5", "x = 5;")).toBe(true);
+  });
+
+  test.each([
+    ["INPUT PULLUP", "INPUT_PULLUP"],
+    ["x == 5", "x != 5"],
+    ["-1", "1"],
+    ["digitalWrite(13, LOW)", "digitalWrite(13, HIGH)"],
+  ])("%s is not %s", (typed, answer) => {
+    expect(isRight("arduino", typed, answer)).toBe(false);
+  });
+});
