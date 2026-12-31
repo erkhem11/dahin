@@ -2,6 +2,8 @@
 
 Dahin is a small web app for learning Arduino, French and Hindi. You read a short lesson, answer questions about it, and the app brings the questions back later so you remember them. The name is the Mongolian word "дахин", which means "again".
 
+**Try it:** https://erkhem11.github.io/dahin/
+
 I am Erkhembileg, a master's student in software engineering at TRU. I made Dahin because I wanted to learn these three things myself, with short lessons and regular reviews.
 
 | Light | Dark |
@@ -79,7 +81,7 @@ Lessons are JSON files in [`src/lessons`](src/lessons). Zod checks every lesson,
 
 I planned the app and built it with Claude Code, an AI coding tool. The plan is in [`PLAN.md`](PLAN.md).
 
-The lessons were written with AI help. A Hindi speaker has not checked the Hindi lessons yet, so they may have mistakes.
+The lessons were written with AI help. No French or Hindi speaker has checked them yet, so they may have mistakes.
 
 ## Licence
 

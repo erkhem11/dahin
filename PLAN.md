@@ -4,9 +4,9 @@ Dahin (Mongolian "дахин", "again") is a small web app for learning Arduino,
 
 ## Who it is for
 
-English speakers who want to learn words, grammar and basic Arduino. The first user is Erhemee.
+English speakers who want to learn words, grammar and basic Arduino. The first user is the owner.
 
-**Not in this app:** speaking, listening, pronunciation, accounts, a server, streaks, points, AI classmates. He uses Duolingo for speaking.
+**Not in this app:** speaking, listening, pronunciation, accounts, a server, streaks, points, AI classmates.
 
 ## Rules for Claude Code
 
@@ -14,7 +14,7 @@ English speakers who want to learn words, grammar and basic Arduino. The first u
 2. Keep it small. No library outside the list below without asking.
 3. Write code a student can explain in an interview: short functions, clear names, few comments.
 4. No API keys, tokens or private data anywhere in the project.
-5. Do not push to GitHub or make anything public. Commit locally at the end of each stage.
+5. The project is public on GitHub. Every push to main publishes the live site, so run the tests and the build first, and push only when asked.
 6. Never say a test passed unless you ran it.
 7. Do not invent language facts. Use the lesson content given in the prompts. If something looks wrong, say so and leave it.
 
@@ -93,12 +93,10 @@ Each Arduino lesson has a small on-screen circuit to try:
 - [x] **3. Content:** the other Arduino, French and Hindi lessons, and the on-screen circuits.
 - [x] **4. More screens:** Words and grammar, My words, Make a lesson, export and import.
 - [x] **5. Design:** good on a phone and laptop, dark mode, keyboard use.
-- [ ] **6. GitHub:** README with screenshots, a check for secrets, automatic tests, and a live demo. Only after Erhemee says yes.
-
-If time runs out on January 3, stages 1 to 3 plus a README are already a complete project.
+- [ ] **6. GitHub:** README with screenshots, a check for secrets, automatic tests, and a live demo. Only after the owner says yes.
 
 ## Done means
 
-- Erhemee can finish a lesson, close the browser, and see the right cards the next day.
+- The owner can finish a lesson, close the browser, and see the right cards the next day.
 - All tests pass and the build has no errors.
 - He can explain the review boxes and the answer checking without looking at the code.
