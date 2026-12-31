@@ -45,10 +45,11 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
     feedback.current?.focus();
   }
 
+  const isRight = overruled || result?.correct;
   const canOverrule = question.kind === "type" && onCountAsRight && !overruled;
 
   return (
-    <form ref={form} onSubmit={submit}>
+    <form className="card" ref={form} onSubmit={submit}>
       <fieldset disabled={result !== null}>
         <legend>{question.prompt}</legend>
         {question.code && <pre>{question.code}</pre>}
@@ -57,14 +58,21 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
         )}
         {question.kind === "type" && <TypeInput given={given} onChange={setGiven} />}
         {question.kind === "build" && <BuildInput tiles={question.tiles} onChange={setGiven} />}
-        {!result && <button type="submit">Check</button>}
+        {!result && (
+          <button type="submit" className="primary">
+            Check
+          </button>
+        )}
       </fieldset>
 
       {result && (
         <div>
-          <div ref={feedback} tabIndex={-1}>
+          <div ref={feedback} tabIndex={-1} className={isRight ? "feedback right" : "feedback wrong"}>
             <p>
-              <strong>{overruled ? "Counted as right." : result.correct ? "Right." : "Not right."}</strong>
+              <strong>
+                <span aria-hidden="true">{isRight ? "✓" : "✗"}</span>{" "}
+                {overruled ? "Counted as right." : isRight ? "Right." : "Not right."}
+              </strong>
             </p>
             {(!result.correct || result.showSpelling) && (
               <>
@@ -77,14 +85,16 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
             </p>
           </div>
           {onNext && (
-            <button type="button" onClick={onNext}>
-              Next card
-            </button>
-          )}
-          {!result.correct && canOverrule && (
-            <button type="button" onClick={countAsRight}>
-              Count it as right
-            </button>
+            <div className="actions">
+              <button type="button" className="primary" onClick={onNext}>
+                Next card
+              </button>
+              {!result.correct && canOverrule && (
+                <button type="button" onClick={countAsRight}>
+                  Count it as right
+                </button>
+              )}
+            </div>
           )}
         </div>
       )}

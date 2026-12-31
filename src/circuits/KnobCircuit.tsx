@@ -27,8 +27,8 @@ export function KnobCircuit() {
         <Wire points="225,155 285,155" />
         <text x="145" y="160">5V</text>
         <text x="290" y="160">GND</text>
-        <circle cx="225" cy="150" r="25" fill="white" stroke="black" />
-        <line x1="225" y1="150" x2="225" y2="128" stroke="black" strokeWidth="3" transform={`rotate(${angle} 225 150)`} />
+        <circle cx="225" cy="150" r="25" fill="var(--surface)" stroke="currentColor" />
+        <line x1="225" y1="150" x2="225" y2="128" stroke="currentColor" strokeWidth="3" transform={`rotate(${angle} 225 150)`} />
         <text x="225" y="192" textAnchor="middle">knob</text>
       </svg>
       <label className="slider">

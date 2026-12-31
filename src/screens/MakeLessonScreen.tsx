@@ -4,6 +4,7 @@ import { lessonPrompt, MAX_TOPIC_CHARS, newLessonId } from "../lib/prompt";
 import { SUBJECT_NAMES, subjectSchema, type Lesson, type LessonResult, type Subject } from "../lib/schema";
 import type { Progress } from "../lib/store";
 import { CopyText } from "./CopyText";
+import { BackButton } from "./BackButton";
 import { FocusHeading } from "./FocusHeading";
 import { LessonPreview } from "./LessonPreview";
 
@@ -24,7 +25,7 @@ export function MakeLessonScreen({ progress, lessons, onAdd, onLeave }: Props) {
 
   return (
     <main>
-      <button onClick={onLeave}>Home</button>
+      <BackButton onClick={onLeave}>Home</BackButton>
       <FocusHeading>Make a lesson</FocusHeading>
 
       <h2>1. Choose a topic</h2>
@@ -63,16 +64,22 @@ export function MakeLessonScreen({ progress, lessons, onAdd, onLeave }: Props) {
           }}
         />
       </label>
-      <button onClick={() => setResult(checkNewLesson(pasted, progress, lessons))}>Check the lesson</button>
+      <button className="primary" onClick={() => setResult(checkNewLesson(pasted, progress, lessons))}>
+        Check the lesson
+      </button>
 
       {result && !result.ok && <p role="alert">{result.error}</p>}
       {result?.ok && (
         <>
           <FocusHeading level={2}>4. Read it, then add it</FocusHeading>
-          <p>{AI_NOTE}</p>
+          <p className="note">{AI_NOTE}</p>
           <LessonPreview lesson={result.lesson} />
-          <button onClick={() => onAdd(result.lesson)}>Add this lesson</button>
-          <button onClick={() => setResult(null)}>Cancel</button>
+          <div className="actions">
+            <button className="primary" onClick={() => onAdd(result.lesson)}>
+              Add this lesson
+            </button>
+            <button onClick={() => setResult(null)}>Cancel</button>
+          </div>
         </>
       )}
     </main>

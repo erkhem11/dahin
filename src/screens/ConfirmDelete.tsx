@@ -14,12 +14,12 @@ export function ConfirmDelete({ question, label, onDelete }: Props) {
     );
   }
   return (
-    <span role="group" aria-label={question}>
-      {question}{" "}
+    <span className="confirm" role="group" aria-label={question}>
+      <span>{question}</span>
       <button type="button" autoFocus onClick={() => setStep("cancelled")}>
         Cancel
       </button>
-      <button type="button" onClick={onDelete}>
+      <button type="button" className="danger" onClick={onDelete}>
         Yes, delete
       </button>
     </span>

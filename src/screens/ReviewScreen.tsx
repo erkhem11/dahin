@@ -5,8 +5,10 @@ import type { Lesson } from "../lib/schema";
 import { answerCard, startSession, type Session } from "../lib/session";
 import { localDate, type Card } from "../lib/srs";
 import type { Progress } from "../lib/store";
+import { BackButton } from "./BackButton";
 import { FocusHeading } from "./FocusHeading";
 import { QuestionView } from "./QuestionView";
+import { SubjectTag } from "./SubjectTag";
 
 type Props = {
   cards: Card[]; // the due cards when the review starts
@@ -43,17 +45,23 @@ export function ReviewScreen({ cards, lessons, progress, onAnswer, onLeave }: Pr
     return (
       <main>
         <FocusHeading>Review finished</FocusHeading>
-        <button onClick={onLeave}>Home</button>
+        <button className="primary" onClick={onLeave}>
+          Home
+        </button>
       </main>
     );
   }
 
   return (
-    <main>
-      <button onClick={onLeave}>Stop review</button>
+    <main data-subject={found.subject}>
+      <BackButton onClick={onLeave}>Stop review</BackButton>
       <h1>Review</h1>
-      <p>Cards left: {session.queue.length}</p>
-      {progress.myLessons.some((lesson) => lesson.id === found.lessonId) && <p>{AI_NOTE}</p>}
+      <p className="where">
+        <SubjectTag subject={found.subject} /> Cards left: {session.queue.length}
+      </p>
+      {progress.myLessons.some((lesson) => lesson.id === found.lessonId) && (
+        <p className="note">{AI_NOTE}</p>
+      )}
       <QuestionView
         key={turn} // a new turn starts with an empty question, even for the same card
         subject={found.subject}

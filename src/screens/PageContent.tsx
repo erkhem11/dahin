@@ -28,10 +28,13 @@ export function PageContent({ page }: { page: Page }) {
 
 export function WordList({ words }: { words: Word[] }) {
   return (
-    <ul>
+    <ul className="rows">
       {words.map((word) => (
         <li key={word.id}>
-          <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>} {word.meaning}
+          <span className="word">
+            <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>}{" "}
+            <span>{word.meaning}</span>
+          </span>
         </li>
       ))}
     </ul>
@@ -40,24 +43,26 @@ export function WordList({ words }: { words: Word[] }) {
 
 export function TableView({ table }: { table: Page["tables"][number] }) {
   return (
-    <table>
-      <caption>{table.title}</caption>
-      <thead>
-        <tr>
-          {table.headers.map((header, cell) => (
-            <th key={cell}>{header}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {table.rows.map((row, line) => (
-          <tr key={line}>
-            {row.map((text, cell) => (
-              <td key={cell}>{text}</td>
+    <div className="table">
+      <table>
+        <caption>{table.title}</caption>
+        <thead>
+          <tr>
+            {table.headers.map((header, cell) => (
+              <th key={cell}>{header}</th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {table.rows.map((row, line) => (
+            <tr key={line}>
+              {row.map((text, cell) => (
+                <td key={cell}>{text}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

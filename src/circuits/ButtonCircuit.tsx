@@ -45,7 +45,7 @@ export function ButtonCircuit() {
           <>
             <text x="93" y="36">5V</text>
             <Wire points="104,40 104,85 115,85" />
-            <rect x="99" y="48" width="10" height="24" fill="white" stroke="black" />
+            <rect x="99" y="48" width="10" height="24" fill="var(--surface)" stroke="currentColor" />
             <text x="122" y="64">inside resistor</text>
           </>
         )}

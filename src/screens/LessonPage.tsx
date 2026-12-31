@@ -25,7 +25,7 @@ export function LessonPage({ lesson, page, answered, onAnswer }: Props) {
         <>
           <h2>Words</h2>
           <WordList words={page.words} />
-          <button onClick={() => setTestStarted(true)}>Test me</button>
+          <button className="primary" onClick={() => setTestStarted(true)}>Test me</button>
         </>
       )}
 

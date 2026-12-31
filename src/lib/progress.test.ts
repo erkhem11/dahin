@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { lessons } from "../lessons";
 import type { Lesson } from "./schema";
-import { dueCards, findQuestion, finishLesson, replaceCard } from "./progress";
+import { countBoxes, dueCards, findQuestion, finishLesson, replaceCard } from "./progress";
 import { emptyProgress } from "./store";
 
 const today = "2026-12-31";
@@ -62,6 +62,23 @@ test("only due cards with a known question are reviewed", () => {
   expect(ids).toHaveLength(8);
   expect(ids).not.toContain("arduino-1/pin-mode");
   expect(ids).not.toContain("gone/x");
+});
+
+test("counts the cards and the due cards in each box", () => {
+  const finished = finishLesson(emptyProgress(), arduino, today);
+  const later = replaceCard(finished, { id: "arduino-1/pin-mode", box: 5, due: "2027-01-30" });
+  const progress = { ...later, cards: [...later.cards, { id: "gone/x", box: 2 as const, due: today }] };
+
+  const boxes = countBoxes(progress, lessons, "2027-01-01");
+  expect(boxes).toEqual([
+    { box: 1, cards: 8, due: 8 },
+    { box: 2, cards: 0, due: 0 },
+    { box: 3, cards: 0, due: 0 },
+    { box: 4, cards: 0, due: 0 },
+    { box: 5, cards: 1, due: 0 },
+  ]);
+  const totalDue = boxes.reduce((sum, each) => sum + each.due, 0);
+  expect(totalDue).toBe(dueCards(progress, lessons, "2027-01-01").length);
 });
 
 test("finds a question by its card id", () => {

@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { Lesson } from "../lib/schema";
 import { lessonQuestions } from "../lib/words";
+import { BackButton } from "./BackButton";
 import { FocusHeading } from "./FocusHeading";
 import { LessonPage } from "./LessonPage";
+import { SubjectTag } from "./SubjectTag";
 
 type Props = { lesson: Lesson; note?: string; onFinish: () => void; onLeave: () => void };
 
@@ -15,13 +17,13 @@ export function LessonScreen({ lesson, note, onFinish, onLeave }: Props) {
   const isLast = current === lesson.pages.length - 1;
 
   return (
-    <main>
-      <button onClick={onLeave}>Leave lesson</button>
-      <p>
-        {lesson.title}, page {current + 1} of {lesson.pages.length}
+    <main data-subject={lesson.subject}>
+      <BackButton onClick={onLeave}>Leave lesson</BackButton>
+      <p className="where">
+        <SubjectTag subject={lesson.subject} /> {lesson.title}, page {current + 1} of {lesson.pages.length}
       </p>
 
-      {note && <p>{note}</p>}
+      {note && <p className="note">{note}</p>}
 
       {/* Other pages are hidden, not removed, so Back still shows your answers. */}
       {lesson.pages.map((lessonPage, index) => (
@@ -37,12 +39,18 @@ export function LessonScreen({ lesson, note, onFinish, onLeave }: Props) {
       ))}
 
       {!pageDone && <p>Answer every question on this page to go on.</p>}
-      <button disabled={current === 0} onClick={() => setCurrent(current - 1)}>
-        Back
-      </button>
-      <button disabled={!pageDone} onClick={isLast ? onFinish : () => setCurrent(current + 1)}>
-        {isLast ? "Finish lesson" : "Next"}
-      </button>
+      <div className="actions ends">
+        <button disabled={current === 0} onClick={() => setCurrent(current - 1)}>
+          Back
+        </button>
+        <button
+          className="primary"
+          disabled={!pageDone}
+          onClick={isLast ? onFinish : () => setCurrent(current + 1)}
+        >
+          {isLast ? "Finish lesson" : "Next"}
+        </button>
+      </div>
     </main>
   );
 }

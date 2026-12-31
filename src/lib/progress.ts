@@ -1,5 +1,5 @@
 import type { Lesson, MyWord, Subject } from "./schema";
-import { isDue, newCard, type Card } from "./srs";
+import { isDue, newCard, type Box, type Card } from "./srs";
 import type { Progress } from "./store";
 import { lessonQuestions, reviewQuestions, typeWord, type ShownQuestion } from "./words";
 
@@ -71,4 +71,16 @@ export function dueCards(progress: Progress, lessons: Lesson[], today: string): 
   return progress.cards.filter(
     (card) => isDue(card, today) && findQuestion(lessons, card.id, progress.myWords),
   );
+}
+
+export type BoxCount = { box: Box; cards: number; due: number };
+
+// Counts the cards in each review box, for the five trays on Home.
+export function countBoxes(progress: Progress, lessons: Lesson[], today: string): BoxCount[] {
+  const known = progress.cards.filter((card) => findQuestion(lessons, card.id, progress.myWords));
+  const boxes: Box[] = [1, 2, 3, 4, 5];
+  return boxes.map((box) => {
+    const inBox = known.filter((card) => card.box === box);
+    return { box, cards: inBox.length, due: inBox.filter((card) => isDue(card, today)).length };
+  });
 }

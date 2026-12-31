@@ -6,7 +6,7 @@ export function BlinkCircuit() {
   const [onTime, setOnTime] = useState(1000);
   const [offTime, setOffTime] = useState(1000);
   const [lit, setLit] = useState(true);
-  const [running, setRunning] = useState(true);
+  const [running, setRunning] = useState(() => !prefersReducedMotion());
 
   useEffect(() => {
     if (!running) return;
@@ -32,6 +32,10 @@ export function BlinkCircuit() {
       </button>
     </>
   );
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 type SliderProps = { label: string; value: number; onChange: (ms: number) => void };

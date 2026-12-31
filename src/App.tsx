@@ -2,7 +2,7 @@ import { useState } from "react";
 import { lessons as builtInLessons } from "./lessons";
 import { buildLibrary } from "./lib/library";
 import { addLesson, AI_NOTE, deleteLesson } from "./lib/myLessons";
-import { allLessons, dueCards, finishLesson, replaceCard } from "./lib/progress";
+import { allLessons, countBoxes, dueCards, finishLesson, replaceCard } from "./lib/progress";
 import type { Lesson } from "./lib/schema";
 import { localDate, type Card } from "./lib/srs";
 import { loadProgress, saveProgress, type LoadResult, type Progress } from "./lib/store";
@@ -31,7 +31,8 @@ export function App() {
   const [message, setMessage] = useState(""); // shown on Home after something was done
 
   const lessons = allLessons(builtInLessons, progress);
-  const due = dueCards(progress, lessons, useToday());
+  const today = useToday();
+  const due = dueCards(progress, lessons, today);
 
   function update(changed: Progress) {
     setProgress(changed);
@@ -71,6 +72,7 @@ export function App() {
         <Home
           lessons={lessons}
           progress={progress}
+          boxes={countBoxes(progress, lessons, today)}
           dueCount={due.length}
           message={message}
           onReview={() => setScreen({ name: "review" })}

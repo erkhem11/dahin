@@ -3,6 +3,7 @@ import { describeProgress, readBackup, writeBackup, type BackupResult } from "..
 import type { Lesson } from "../lib/schema";
 import type { Progress } from "../lib/store";
 import { CopyText } from "./CopyText";
+import { BackButton } from "./BackButton";
 import { FocusHeading } from "./FocusHeading";
 
 type Props = {
@@ -18,7 +19,7 @@ export function BackupScreen({ progress, builtInLessons, onReplace, onLeave }: P
 
   return (
     <main>
-      <button onClick={onLeave}>Home</button>
+      <BackButton onClick={onLeave}>Home</BackButton>
       <FocusHeading>Backup</FocusHeading>
 
       <h2>Copy your progress</h2>
@@ -37,17 +38,23 @@ export function BackupScreen({ progress, builtInLessons, onReplace, onLeave }: P
           }}
         />
       </label>
-      <button onClick={() => setResult(readBackup(pasted, builtInLessons))}>Check the backup</button>
+      <button className="primary" onClick={() => setResult(readBackup(pasted, builtInLessons))}>Check the backup</button>
 
       {result && !result.ok && <p role="alert">{result.error} Nothing was changed.</p>}
       {result?.ok && (
         <>
           <FocusHeading level={2}>Replace your progress?</FocusHeading>
-          <Contents title="You have now" progress={progress} />
-          <Contents title="In the backup" progress={result.progress} />
+          <div className="compare">
+            <Contents title="You have now" progress={progress} />
+            <Contents title="In the backup" progress={result.progress} />
+          </div>
           <p>Your progress now will be lost, unless you copied it above.</p>
-          <button onClick={() => setResult(null)}>Cancel</button>
-          <button onClick={() => onReplace(result.progress)}>Replace my progress</button>
+          <div className="actions">
+            <button className="danger" onClick={() => onReplace(result.progress)}>
+              Replace my progress
+            </button>
+            <button onClick={() => setResult(null)}>Cancel</button>
+          </div>
         </>
       )}
     </main>
@@ -56,7 +63,7 @@ export function BackupScreen({ progress, builtInLessons, onReplace, onLeave }: P
 
 function Contents({ title, progress }: { title: string; progress: Progress }) {
   return (
-    <>
+    <section className="card">
       <h3>{title}</h3>
       <ul>
         {describeProgress(progress).map((line) => (
@@ -66,6 +73,6 @@ function Contents({ title, progress }: { title: string; progress: Progress }) {
           <li key={lesson.id}>Lesson: {lesson.title}</li>
         ))}
       </ul>
-    </>
+    </section>
   );
 }

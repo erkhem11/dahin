@@ -23,7 +23,7 @@ export function ChoiceInput({ options, given, onChange }: ChoiceProps) {
 
 export function TypeInput({ given, onChange }: { given: string; onChange: (text: string) => void }) {
   return (
-    <label>
+    <label className="field">
       Your answer{" "}
       <input
         type="text"
@@ -55,12 +55,14 @@ export function BuildInput({ tiles, onChange }: BuildProps) {
   return (
     <>
       <p>Press the tiles in the right order. Press a tile again to take it back. Not all may be needed.</p>
-      {tiles.map((tile, index) => (
-        <button key={index} type="button" aria-pressed={picked.includes(index)} onClick={() => toggle(index)}>
-          {picked.includes(index) && `${picked.indexOf(index) + 1}. `}
-          {tile}
-        </button>
-      ))}
+      <div className="tiles">
+        {tiles.map((tile, index) => (
+          <button key={index} type="button" aria-pressed={picked.includes(index)} onClick={() => toggle(index)}>
+            {picked.includes(index) && `${picked.indexOf(index) + 1}. `}
+            {tile}
+          </button>
+        ))}
+      </div>
       <p>Your answer:</p>
       <pre aria-live="polite">{textOf(picked) || "(empty)"}</pre>
     </>

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { WordEntry } from "../lib/library";
 import { addWord, canAddWord, deleteWord, editWord } from "../lib/myWords";
-import { SUBJECT_NAMES } from "../lib/schema";
 import { localDate } from "../lib/srs";
 import { MAX_MY_WORDS, type Progress } from "../lib/store";
 import { ConfirmDelete } from "./ConfirmDelete";
+import { BackButton } from "./BackButton";
 import { FocusHeading } from "./FocusHeading";
+import { SubjectTag } from "./SubjectTag";
 import { WordForm } from "./WordForm";
 
 type Props = {
@@ -33,7 +34,7 @@ export function MyWordsScreen({ progress, words, onChange, onLeave }: Props) {
 
   return (
     <main>
-      <button onClick={onLeave}>Home</button>
+      <BackButton onClick={onLeave}>Home</BackButton>
       {/* A new key moves the focus back up after a word was edited or deleted. */}
       <FocusHeading key={listChanges}>My words</FocusHeading>
       <p role="status">{message}</p>
@@ -48,7 +49,7 @@ export function MyWordsScreen({ progress, words, onChange, onLeave }: Props) {
       )}
 
       <h2>Your words: {progress.myWords.length}</h2>
-      <ul>
+      <ul className="rows">
         {progress.myWords.map((word) => (
           <li key={word.id}>
             {editingId === word.id ? (
@@ -60,16 +61,20 @@ export function MyWordsScreen({ progress, words, onChange, onLeave }: Props) {
               />
             ) : (
               <>
-                <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>} {word.meaning}{" "}
-                <small>({SUBJECT_NAMES[word.subject]})</small>{" "}
-                <button aria-label={`Edit ${word.term}`} onClick={() => setEditingId(word.id)}>
-                  Edit
-                </button>
-                <ConfirmDelete
-                  label={`Delete ${word.term}`}
-                  question={`Delete "${word.term}" and its review card?`}
-                  onDelete={() => saveFromList(deleteWord(progress, word.id), `Deleted "${word.term}".`)}
-                />
+                <span className="word">
+                  <SubjectTag subject={word.subject} /> <strong>{word.term}</strong>{" "}
+                  {word.script && <small lang="hi">{word.script}</small>} <span>{word.meaning}</span>
+                </span>
+                <span className="actions">
+                  <button aria-label={`Edit ${word.term}`} onClick={() => setEditingId(word.id)}>
+                    Edit
+                  </button>
+                  <ConfirmDelete
+                    label={`Delete ${word.term}`}
+                    question={`Delete "${word.term}" and its review card?`}
+                    onDelete={() => saveFromList(deleteWord(progress, word.id), `Deleted "${word.term}".`)}
+                  />
+                </span>
               </>
             )}
           </li>

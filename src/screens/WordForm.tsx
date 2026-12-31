@@ -42,7 +42,7 @@ export function WordForm({ words, editing, onSave, onCancel }: Props) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="card" onSubmit={submit}>
       <fieldset>
         <legend>{editing ? `Edit "${editing.term}"` : "Add a word"}</legend>
         <label className="field">
@@ -82,12 +82,16 @@ export function WordForm({ words, editing, onSave, onCancel }: Props) {
             You already have "{duplicate.term}" ({duplicate.meaning}) in {duplicate.from}.
           </p>
         )}
-        <button type="submit">{duplicate ? "Save anyway" : "Save"}</button>
-        {onCancel && (
-          <button type="button" onClick={onCancel}>
-            Cancel
+        <div className="actions">
+          <button type="submit" className="primary">
+            {duplicate ? "Save anyway" : "Save"}
           </button>
-        )}
+          {onCancel && (
+            <button type="button" onClick={onCancel}>
+              Cancel
+            </button>
+          )}
+        </div>
       </fieldset>
     </form>
   );
