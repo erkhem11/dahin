@@ -10,11 +10,11 @@ const word = { subject: "hindi" as const, term: "paani", meaning: "water", scrip
 const progress = addWord(finishLesson(emptyProgress(), lessons[0]!, "2026-12-31"), word, "2026-12-31");
 
 test("a backup reads back exactly", () => {
-  expect(readBackup(writeBackup(progress))).toEqual({ ok: true, progress });
+  expect(readBackup(writeBackup(progress), lessons)).toEqual({ ok: true, progress });
 });
 
 test("a backup from Stage 3 still works", () => {
-  expect(readBackup(savedByStage3).ok).toBe(true);
+  expect(readBackup(savedByStage3, lessons).ok).toBe(true);
 });
 
 test.each([
@@ -26,7 +26,18 @@ test.each([
   ["a bad lesson", JSON.stringify({ ...progress, myLessons: [{ id: "x" }] })],
   ["too much text", " ".repeat(4_000_001) + "x"],
 ])("refuses %s", (_name, text) => {
-  expect(readBackup(text).ok).toBe(false);
+  expect(readBackup(text, lessons).ok).toBe(false);
+});
+
+test("refuses a backup whose own lesson has the id of a built-in lesson", () => {
+  const mine = { ...lessons[0]!, title: "My copy" };
+  const result = readBackup(writeBackup({ ...progress, myLessons: [mine] }), lessons);
+  expect(result.ok ? "" : result.error).toBe(
+    `Your lesson "My copy" in this backup has the id "${mine.id}", which a built-in lesson already uses.`,
+  );
+
+  const renamed = writeBackup({ ...progress, myLessons: [{ ...mine, id: "my-copy" }] });
+  expect(readBackup(renamed, lessons).ok).toBe(true);
 });
 
 test("describes what is inside", () => {

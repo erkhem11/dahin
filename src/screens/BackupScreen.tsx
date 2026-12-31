@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { describeProgress, readBackup, writeBackup, type BackupResult } from "../lib/backup";
+import type { Lesson } from "../lib/schema";
 import type { Progress } from "../lib/store";
 import { CopyText } from "./CopyText";
 import { FocusHeading } from "./FocusHeading";
 
-type Props = { progress: Progress; onReplace: (progress: Progress) => void; onLeave: () => void };
+type Props = {
+  progress: Progress;
+  builtInLessons: Lesson[];
+  onReplace: (progress: Progress) => void;
+  onLeave: () => void;
+};
 
-export function BackupScreen({ progress, onReplace, onLeave }: Props) {
+export function BackupScreen({ progress, builtInLessons, onReplace, onLeave }: Props) {
   const [pasted, setPasted] = useState("");
   const [result, setResult] = useState<BackupResult | null>(null);
 
@@ -31,7 +37,7 @@ export function BackupScreen({ progress, onReplace, onLeave }: Props) {
           }}
         />
       </label>
-      <button onClick={() => setResult(readBackup(pasted))}>Check the backup</button>
+      <button onClick={() => setResult(readBackup(pasted, builtInLessons))}>Check the backup</button>
 
       {result && !result.ok && <p role="alert">{result.error} Nothing was changed.</p>}
       {result?.ok && (

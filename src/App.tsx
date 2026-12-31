@@ -122,7 +122,12 @@ export function App() {
         />
       )}
       {screen.name === "backup" && (
-        <BackupScreen progress={progress} onReplace={replaceProgress} onLeave={() => goHome()} />
+        <BackupScreen
+          progress={progress}
+          builtInLessons={builtInLessons}
+          onReplace={replaceProgress}
+          onLeave={() => goHome()}
+        />
       )}
     </>
   );
