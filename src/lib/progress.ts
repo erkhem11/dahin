@@ -1,7 +1,7 @@
-import type { Lesson, Subject } from "./schema";
+import type { Lesson, MyWord, Subject } from "./schema";
 import { isDue, newCard, type Card } from "./srs";
 import type { Progress } from "./store";
-import { lessonQuestions, reviewQuestions, type ShownQuestion } from "./words";
+import { lessonQuestions, reviewQuestions, typeWord, type ShownQuestion } from "./words";
 
 // A word question has the id "word/<word id>". Other ids cannot contain "/", so they never clash.
 export function cardId(lesson: Lesson, question: { id: string }): string {
@@ -31,13 +31,35 @@ export function replaceCard(progress: Progress, changed: Card): Progress {
   };
 }
 
-export type FoundQuestion = { subject: Subject; question: ShownQuestion };
+// Built-in lessons come first. If an id is used twice, the built-in lesson wins.
+export function allLessons(builtIn: Lesson[], progress: Progress): Lesson[] {
+  const taken = new Set(builtIn.map((lesson) => lesson.id));
+  return [...builtIn, ...progress.myLessons.filter((lesson) => !taken.has(lesson.id))];
+}
 
-export function findQuestion(lessons: Lesson[], id: string): FoundQuestion | null {
+export type FoundQuestion = {
+  subject: Subject;
+  question: ShownQuestion;
+  lessonId: string | null; // null for my own words
+};
+
+export function findQuestion(
+  lessons: Lesson[],
+  id: string,
+  myWords: MyWord[] = [],
+): FoundQuestion | null {
+  const myWord = myWords.find((word) => word.id === id);
+  if (myWord) {
+    const question = typeWord(myWord.subject, { ...myWord, alsoAccept: [] });
+    return { subject: myWord.subject, question, lessonId: null };
+  }
+
   for (const lesson of lessons) {
     for (const page of lesson.pages) {
       for (const question of reviewQuestions(lesson.subject, page)) {
-        if (cardId(lesson, question) === id) return { subject: lesson.subject, question };
+        if (cardId(lesson, question) === id) {
+          return { subject: lesson.subject, question, lessonId: lesson.id };
+        }
       }
     }
   }
@@ -46,5 +68,7 @@ export function findQuestion(lessons: Lesson[], id: string): FoundQuestion | nul
 
 // Skips cards whose question is gone, because there would be nothing to show.
 export function dueCards(progress: Progress, lessons: Lesson[], today: string): Card[] {
-  return progress.cards.filter((card) => isDue(card, today) && findQuestion(lessons, card.id));
+  return progress.cards.filter(
+    (card) => isDue(card, today) && findQuestion(lessons, card.id, progress.myWords),
+  );
 }

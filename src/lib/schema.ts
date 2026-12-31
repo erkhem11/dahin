@@ -115,7 +115,19 @@ export const lessonSchema = z
     }
   });
 
+const shortText = z.string().trim().min(1, "must not be empty").max(200, "is too long");
+
+export const myWordSchema = z.object({
+  id: z.string().regex(/^my:\d+$/), // also its card id. Lesson ids cannot contain ":", so it never clashes.
+  subject: z.enum(["french", "hindi"]),
+  term: shortText,
+  meaning: shortText,
+  script: shortText.optional(),
+});
+
+export type MyWord = z.infer<typeof myWordSchema>;
 export type Subject = z.infer<typeof subjectSchema>;
+export const SUBJECT_NAMES: Record<Subject, string> = { arduino: "Arduino", french: "French", hindi: "Hindi" };
 export type Word = z.infer<typeof wordSchema>;
 export type Circuit = z.infer<typeof circuitSchema>;
 export type Page = z.infer<typeof pageSchema>;

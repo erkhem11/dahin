@@ -8,25 +8,7 @@ export function PageContent({ page }: { page: Page }) {
       {page.code && <pre>{page.code}</pre>}
 
       {page.tables.map((table, index) => (
-        <table key={index}>
-          <caption>{table.title}</caption>
-          <thead>
-            <tr>
-              {table.headers.map((header, cell) => (
-                <th key={cell}>{header}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, line) => (
-              <tr key={line}>
-                {row.map((text, cell) => (
-                  <td key={cell}>{text}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <TableView key={index} table={table} />
       ))}
 
       {page.examples.length > 0 && (
@@ -53,5 +35,29 @@ export function WordList({ words }: { words: Word[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function TableView({ table }: { table: Page["tables"][number] }) {
+  return (
+    <table>
+      <caption>{table.title}</caption>
+      <thead>
+        <tr>
+          {table.headers.map((header, cell) => (
+            <th key={cell}>{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row, line) => (
+          <tr key={line}>
+            {row.map((text, cell) => (
+              <td key={cell}>{text}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

@@ -91,7 +91,7 @@ Each Arduino lesson has a small on-screen circuit to try:
 - [x] **1. Logic:** project setup, lesson check, review boxes, answer checking, saving. Tests only, no design.
 - [x] **2. Working app:** Home, Lesson and Review with the first Arduino lesson. Plain look.
 - [x] **3. Content:** the other Arduino, French and Hindi lessons, and the on-screen circuits.
-- [ ] **4. More screens:** Words and grammar, My words, Make a lesson, export and import.
+- [x] **4. More screens:** Words and grammar, My words, Make a lesson, export and import.
 - [ ] **5. Design:** good on a phone and laptop, dark mode, keyboard use.
 - [ ] **6. GitHub:** README with screenshots, a check for secrets, automatic tests, and a live demo. Only after Erhemee says yes.
 

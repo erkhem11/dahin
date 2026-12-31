@@ -1,44 +1,73 @@
-import type { Lesson, Subject } from "../lib/schema";
+import { AI_NOTE } from "../lib/myLessons";
+import { SUBJECT_NAMES, subjectSchema, type Lesson } from "../lib/schema";
+import type { Progress } from "../lib/store";
+import { ConfirmDelete } from "./ConfirmDelete";
 import { FocusHeading } from "./FocusHeading";
 
-const SUBJECTS: [Subject, string][] = [
-  ["arduino", "Arduino"],
-  ["french", "French"],
-  ["hindi", "Hindi"],
+export type MenuScreen = "library" | "myWords" | "makeLesson" | "backup";
+
+const MENU: [MenuScreen, string][] = [
+  ["library", "Words and grammar"],
+  ["myWords", "My words"],
+  ["makeLesson", "Make a lesson"],
+  ["backup", "Backup"],
 ];
 
 type Props = {
   lessons: Lesson[];
-  finishedLessons: string[];
+  progress: Progress;
   dueCount: number;
+  message: string;
   onReview: () => void;
-  onOpen: (lesson: Lesson) => void;
+  onOpenLesson: (lesson: Lesson) => void;
+  onOpenScreen: (screen: MenuScreen) => void;
+  onDeleteLesson: (lesson: Lesson) => void;
 };
 
-export function Home({ lessons, finishedLessons, dueCount, onReview, onOpen }: Props) {
+export function Home(props: Props) {
+  const { lessons, progress, dueCount, message } = props;
   return (
     <main>
-      <FocusHeading>Dahin</FocusHeading>
+      {/* A new key moves the focus back up after a lesson was deleted. */}
+      <FocusHeading key={message}>Dahin</FocusHeading>
+      <p role="status">{message}</p>
       <p>{dueCount === 1 ? "1 card is due today." : `${dueCount} cards are due today.`}</p>
-      {dueCount > 0 && <button onClick={onReview}>Start review</button>}
+      {dueCount > 0 && <button onClick={props.onReview}>Start review</button>}
 
-      {SUBJECTS.map(([subject, name]) => {
-        const subjectLessons = lessons.filter((lesson) => lesson.subject === subject);
-        return (
-          <section key={subject}>
-            <h2>{name}</h2>
-            {subjectLessons.length === 0 && <p>No lessons yet.</p>}
-            <ul>
-              {subjectLessons.map((lesson) => (
+      <nav aria-label="More">
+        {MENU.map(([screen, name]) => (
+          <button key={screen} onClick={() => props.onOpenScreen(screen)}>
+            {name}
+          </button>
+        ))}
+      </nav>
+
+      {subjectSchema.options.map((subject) => (
+        <section key={subject}>
+          <h2>{SUBJECT_NAMES[subject]}</h2>
+          <ul>
+            {lessons
+              .filter((lesson) => lesson.subject === subject)
+              .map((lesson) => (
                 <li key={lesson.id}>
-                  <button onClick={() => onOpen(lesson)}>{lesson.title}</button>
-                  {finishedLessons.includes(lesson.id) && " Finished"}
+                  <button onClick={() => props.onOpenLesson(lesson)}>{lesson.title}</button>
+                  {progress.finishedLessons.includes(lesson.id) && " Finished"}
+                  {progress.myLessons.includes(lesson) && (
+                    <>
+                      {" "}
+                      <small>{AI_NOTE}</small>{" "}
+                      <ConfirmDelete
+                        label={`Delete ${lesson.title}`}
+                        question={`Delete "${lesson.title}" and its review cards?`}
+                        onDelete={() => props.onDeleteLesson(lesson)}
+                      />
+                    </>
+                  )}
                 </li>
               ))}
-            </ul>
-          </section>
-        );
-      })}
+          </ul>
+        </section>
+      ))}
     </main>
   );
 }

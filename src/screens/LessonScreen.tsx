@@ -4,9 +4,9 @@ import { lessonQuestions } from "../lib/words";
 import { FocusHeading } from "./FocusHeading";
 import { LessonPage } from "./LessonPage";
 
-type Props = { lesson: Lesson; onFinish: () => void; onLeave: () => void };
+type Props = { lesson: Lesson; note?: string; onFinish: () => void; onLeave: () => void };
 
-export function LessonScreen({ lesson, onFinish, onLeave }: Props) {
+export function LessonScreen({ lesson, note, onFinish, onLeave }: Props) {
   const [current, setCurrent] = useState(0);
   const [answered, setAnswered] = useState<string[]>([]);
 
@@ -20,6 +20,8 @@ export function LessonScreen({ lesson, onFinish, onLeave }: Props) {
       <p>
         {lesson.title}, page {current + 1} of {lesson.pages.length}
       </p>
+
+      {note && <p>{note}</p>}
 
       {/* Other pages are hidden, not removed, so Back still shows your answers. */}
       {lesson.pages.map((lessonPage, index) => (

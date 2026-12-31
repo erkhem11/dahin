@@ -1,18 +1,30 @@
 import { z } from "zod";
+import { lessonSchema, myWordSchema } from "./schema";
 
 export const PROGRESS_KEY = "dahin-progress";
 export const BROKEN_KEY = "dahin-progress-broken";
 
+export const MAX_MY_LESSONS = 20;
+export const MAX_MY_WORDS = 1000;
+
+const allDifferent = (items: { id: string }[]) =>
+  new Set(items.map((item) => item.id)).size === items.length;
+
 const progressSchema = z.object({
   version: z.literal(1),
   finishedLessons: z.array(z.string()),
-  cards: z.array(
-    z.object({
-      id: z.string().min(1),
-      box: z.literal([1, 2, 3, 4, 5]),
-      due: z.iso.date(),
-    }),
-  ),
+  cards: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        box: z.literal([1, 2, 3, 4, 5]),
+        due: z.iso.date(),
+      }),
+    )
+    .refine(allDifferent),
+  // Added in Stage 4. Older saved files do not have these, so they start empty.
+  myWords: z.array(myWordSchema).max(MAX_MY_WORDS).refine(allDifferent).default([]),
+  myLessons: z.array(lessonSchema).max(MAX_MY_LESSONS).refine(allDifferent).default([]),
 });
 
 export type Progress = z.infer<typeof progressSchema>;
@@ -23,7 +35,7 @@ type GetStorage = () => Pick<Storage, "getItem" | "setItem">;
 const browserStorage: GetStorage = () => window.localStorage;
 
 export function emptyProgress(): Progress {
-  return { version: 1, finishedLessons: [], cards: [] };
+  return { version: 1, finishedLessons: [], cards: [], myWords: [], myLessons: [] };
 }
 
 export function loadProgress(getStorage: GetStorage = browserStorage): LoadResult {
@@ -47,7 +59,8 @@ export function saveProgress(progress: Progress, getStorage: GetStorage = browse
   return write(PROGRESS_KEY, JSON.stringify(progress), getStorage);
 }
 
-function parseProgress(saved: string): Progress | null {
+// Returns null when the text is not valid progress.
+export function parseProgress(saved: string): Progress | null {
   try {
     return progressSchema.parse(JSON.parse(saved));
   } catch {

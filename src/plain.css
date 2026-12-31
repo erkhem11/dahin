@@ -6,3 +6,6 @@ pre { white-space: pre-wrap; }
 svg { display: block; width: 100%; max-width: 30rem; font-size: 14px; }
 .slider, .slider input { display: block; width: 100%; max-width: 30rem; }
 .hold { padding: 1rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.field { display: block; margin: 0.5rem 0; }
+textarea { display: block; width: 100%; box-sizing: border-box; }
+td, th { padding: 0 1rem 0 0; text-align: left; }

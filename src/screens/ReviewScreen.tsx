@@ -1,19 +1,22 @@
 import { useState } from "react";
+import { AI_NOTE } from "../lib/myLessons";
 import { findQuestion } from "../lib/progress";
 import type { Lesson } from "../lib/schema";
 import { answerCard, startSession, type Session } from "../lib/session";
 import { localDate, type Card } from "../lib/srs";
+import type { Progress } from "../lib/store";
 import { FocusHeading } from "./FocusHeading";
 import { QuestionView } from "./QuestionView";
 
 type Props = {
   cards: Card[]; // the due cards when the review starts
   lessons: Lesson[];
+  progress: Progress;
   onAnswer: (graded: Card | null) => void;
   onLeave: () => void;
 };
 
-export function ReviewScreen({ cards, lessons, onAnswer, onLeave }: Props) {
+export function ReviewScreen({ cards, lessons, progress, onAnswer, onLeave }: Props) {
   const [session, setSession] = useState(() => startSession(cards));
   const [nextSession, setNextSession] = useState<Session | null>(null); // set after an answer
   const [turn, setTurn] = useState(0);
@@ -34,7 +37,7 @@ export function ReviewScreen({ cards, lessons, onAnswer, onLeave }: Props) {
   }
 
   const card = session.queue[0];
-  const found = card && findQuestion(lessons, card.id);
+  const found = card && findQuestion(lessons, card.id, progress.myWords);
 
   if (!found) {
     return (
@@ -50,6 +53,7 @@ export function ReviewScreen({ cards, lessons, onAnswer, onLeave }: Props) {
       <button onClick={onLeave}>Stop review</button>
       <h1>Review</h1>
       <p>Cards left: {session.queue.length}</p>
+      {progress.myLessons.some((lesson) => lesson.id === found.lessonId) && <p>{AI_NOTE}</p>}
       <QuestionView
         key={turn} // a new turn starts with an empty question, even for the same card
         subject={found.subject}

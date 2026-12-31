@@ -1,15 +1,21 @@
 import { useState } from "react";
-import { lessons } from "./lessons";
-import { dueCards, finishLesson, replaceCard } from "./lib/progress";
+import { lessons as builtInLessons } from "./lessons";
+import { buildLibrary } from "./lib/library";
+import { addLesson, AI_NOTE, deleteLesson } from "./lib/myLessons";
+import { allLessons, dueCards, finishLesson, replaceCard } from "./lib/progress";
 import type { Lesson } from "./lib/schema";
 import { localDate, type Card } from "./lib/srs";
 import { loadProgress, saveProgress, type LoadResult, type Progress } from "./lib/store";
-import { Home } from "./screens/Home";
+import { BackupScreen } from "./screens/BackupScreen";
+import { Home, type MenuScreen } from "./screens/Home";
 import { LessonScreen } from "./screens/LessonScreen";
+import { LibraryScreen } from "./screens/LibraryScreen";
+import { MakeLessonScreen } from "./screens/MakeLessonScreen";
+import { MyWordsScreen } from "./screens/MyWordsScreen";
 import { ReviewScreen } from "./screens/ReviewScreen";
 import { useToday } from "./useToday";
 
-type Screen = { name: "home" } | { name: "review" } | { name: "lesson"; lesson: Lesson };
+type Screen = { name: "home" | "review" | MenuScreen } | { name: "lesson"; lesson: Lesson };
 
 const LOAD_MESSAGES: Record<LoadResult["problem"], string> = {
   none: "",
@@ -22,6 +28,9 @@ export function App() {
   const [progress, setProgress] = useState(loaded.progress);
   const [saveFailed, setSaveFailed] = useState(false);
   const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [message, setMessage] = useState(""); // shown on Home after something was done
+
+  const lessons = allLessons(builtInLessons, progress);
   const due = dueCards(progress, lessons, useToday());
 
   function update(changed: Progress) {
@@ -29,16 +38,29 @@ export function App() {
     setSaveFailed(!saveProgress(changed));
   }
 
+  function goHome(done = "") {
+    setMessage(done);
+    setScreen({ name: "home" });
+  }
+
   function finish(lesson: Lesson) {
-    update(finishLesson(progress, lesson, localDate()));
-    goHome();
+    const changed = finishLesson(progress, lesson, localDate());
+    update(changed);
+    goHome(`Lesson finished. New cards: ${changed.cards.length - progress.cards.length}.`);
   }
 
   function saveAnswer(graded: Card | null) {
     update(graded ? replaceCard(progress, graded) : progress);
   }
 
-  const goHome = () => setScreen({ name: "home" });
+  // Only replaces the progress on screen when the browser could save the new one.
+  function replaceProgress(backup: Progress) {
+    const saved = saveProgress(backup);
+    setSaveFailed(!saved);
+    if (!saved) return;
+    setProgress(backup);
+    goHome("Your backup is back.");
+  }
 
   return (
     <>
@@ -48,17 +70,59 @@ export function App() {
       {screen.name === "home" && (
         <Home
           lessons={lessons}
-          finishedLessons={progress.finishedLessons}
+          progress={progress}
           dueCount={due.length}
+          message={message}
           onReview={() => setScreen({ name: "review" })}
-          onOpen={(lesson) => setScreen({ name: "lesson", lesson })}
+          onOpenLesson={(lesson) => setScreen({ name: "lesson", lesson })}
+          onOpenScreen={(name) => setScreen({ name })}
+          onDeleteLesson={(lesson) => {
+            update(deleteLesson(progress, lesson.id));
+            setMessage(`Deleted "${lesson.title}".`);
+          }}
         />
       )}
       {screen.name === "lesson" && (
-        <LessonScreen lesson={screen.lesson} onFinish={() => finish(screen.lesson)} onLeave={goHome} />
+        <LessonScreen
+          lesson={screen.lesson}
+          note={progress.myLessons.includes(screen.lesson) ? AI_NOTE : undefined}
+          onFinish={() => finish(screen.lesson)}
+          onLeave={() => goHome()}
+        />
       )}
       {screen.name === "review" && (
-        <ReviewScreen cards={due} lessons={lessons} onAnswer={saveAnswer} onLeave={goHome} />
+        <ReviewScreen
+          cards={due}
+          lessons={lessons}
+          progress={progress}
+          onAnswer={saveAnswer}
+          onLeave={() => goHome()}
+        />
+      )}
+      {screen.name === "library" && (
+        <LibraryScreen library={buildLibrary(progress, lessons)} onLeave={() => goHome()} />
+      )}
+      {screen.name === "myWords" && (
+        <MyWordsScreen
+          progress={progress}
+          words={buildLibrary(progress, lessons).words}
+          onChange={update}
+          onLeave={() => goHome()}
+        />
+      )}
+      {screen.name === "makeLesson" && (
+        <MakeLessonScreen
+          progress={progress}
+          lessons={lessons}
+          onAdd={(lesson) => {
+            update(addLesson(progress, lesson));
+            goHome(`Added "${lesson.title}".`);
+          }}
+          onLeave={() => goHome()}
+        />
+      )}
+      {screen.name === "backup" && (
+        <BackupScreen progress={progress} onReplace={replaceProgress} onLeave={() => goHome()} />
       )}
     </>
   );
