@@ -1,0 +1,43 @@
+import { expect, test } from "vitest";
+import { lessons } from "../lessons";
+import type { Lesson } from "./schema";
+import { dueCards, findQuestion, finishLesson, replaceCard } from "./progress";
+import { emptyProgress } from "./store";
+
+const today = "2026-12-31";
+const arduino = lessons.find((lesson) => lesson.id === "arduino-1") as Lesson;
+
+test("the built-in lessons are valid and have different ids", () => {
+  expect(arduino.title).toBe("Blink an LED");
+  expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(lessons.length);
+});
+
+test("finishing a lesson puts every question in box 1, due tomorrow", () => {
+  const progress = finishLesson(emptyProgress(), arduino, today);
+  expect(progress.finishedLessons).toEqual(["arduino-1"]);
+  expect(progress.cards).toHaveLength(9);
+  expect(progress.cards[0]).toEqual({ id: "arduino-1/high-voltage", box: 1, due: "2027-01-01" });
+});
+
+test("repeating a lesson does not reset its cards", () => {
+  const finished = finishLesson(emptyProgress(), arduino, today);
+  const reviewed = replaceCard(finished, { id: "arduino-1/pin-mode", box: 4, due: "2027-01-20" });
+  expect(finishLesson(reviewed, arduino, "2027-01-05")).toEqual(reviewed);
+});
+
+test("only due cards with a known question are reviewed", () => {
+  const finished = finishLesson(emptyProgress(), arduino, today);
+  const later = replaceCard(finished, { id: "arduino-1/pin-mode", box: 2, due: "2027-01-04" });
+  const progress = { ...later, cards: [...later.cards, { id: "gone/x", box: 1 as const, due: today }] };
+
+  expect(dueCards(progress, lessons, today)).toEqual([]);
+  const ids = dueCards(progress, lessons, "2027-01-01").map((card) => card.id);
+  expect(ids).toHaveLength(8);
+  expect(ids).not.toContain("arduino-1/pin-mode");
+  expect(ids).not.toContain("gone/x");
+});
+
+test("finds a question by its card id", () => {
+  expect(findQuestion(lessons, "arduino-1/pin-mode")?.question.id).toBe("pin-mode");
+  expect(findQuestion(lessons, "arduino-1/nope")).toBeNull();
+});

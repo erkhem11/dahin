@@ -1,0 +1,107 @@
+{
+  "id": "arduino-1",
+  "subject": "arduino",
+  "title": "Blink an LED",
+  "pages": [
+    {
+      "title": "A pin is a switch you control with code",
+      "text": "An Arduino Uno has numbered pins. When a pin is an output, your code can turn it on or off. HIGH means on, about 5 volts. LOW means off, 0 volts.",
+      "examples": [
+        { "text": "digitalWrite(13, HIGH);", "meaning": "turn pin 13 on" },
+        { "text": "digitalWrite(13, LOW);", "meaning": "turn pin 13 off" }
+      ],
+      "questions": [
+        {
+          "id": "high-voltage",
+          "kind": "choice",
+          "prompt": "Pin 13 is an output on an Arduino Uno. What does it give after digitalWrite(13, HIGH)?",
+          "options": ["0 volts", "About 5 volts", "13 volts"],
+          "answer": "About 5 volts",
+          "explanation": "HIGH is about 5 volts on an Uno. The number 13 is only the pin's name."
+        },
+        {
+          "id": "write-low",
+          "kind": "type",
+          "prompt": "Write the line that turns pin 13 off.",
+          "answer": "digitalWrite(13, LOW);",
+          "explanation": "digitalWrite needs the pin first, then HIGH or LOW."
+        }
+      ]
+    },
+    {
+      "title": "The LED needs a resistor",
+      "text": "Connect pin 13 to a 220 ohm resistor, then to the long leg of the LED. Connect the short leg to GND. The resistor limits the current, so it protects the LED and the pin. An LED only works in one direction. Unplug the USB cable before you change any wires.",
+      "questions": [
+        {
+          "id": "why-resistor",
+          "kind": "choice",
+          "prompt": "Why do we put a resistor in the LED circuit?",
+          "options": ["To make the LED brighter", "To limit the current", "To store energy"],
+          "answer": "To limit the current",
+          "explanation": "Too much current can damage the LED or the Arduino pin."
+        },
+        {
+          "id": "short-leg",
+          "kind": "choice",
+          "prompt": "The pin turns the LED on with HIGH. Where does the LED's short leg go?",
+          "options": ["To pin 13", "To 5V", "To GND"],
+          "answer": "To GND",
+          "explanation": "The short leg is the negative side, so it goes to GND."
+        }
+      ]
+    },
+    {
+      "title": "setup runs once, loop repeats",
+      "text": "Every Arduino program has two parts. setup() runs once when the board starts. loop() runs again and again after that. Tell the board that a pin is an output inside setup().",
+      "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // this part repeats\n}",
+      "questions": [
+        {
+          "id": "setup-runs",
+          "kind": "choice",
+          "prompt": "How many times does setup() run after the board starts?",
+          "options": ["Once", "Once every second", "Until you press a button"],
+          "answer": "Once",
+          "explanation": "setup() runs once. Pressing the reset button starts the program over, so it runs once again."
+        },
+        {
+          "id": "pin-mode",
+          "kind": "type",
+          "prompt": "Write the line that makes pin 13 an output.",
+          "answer": "pinMode(13, OUTPUT);",
+          "explanation": "pinMode sets the direction of the pin. It usually goes in setup()."
+        }
+      ]
+    },
+    {
+      "title": "Make it blink",
+      "text": "delay() makes the program wait. The number is in milliseconds, so 1000 is one second. To see a blink, wait after you turn the LED on and wait again after you turn it off.",
+      "code": "void loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}",
+      "questions": [
+        {
+          "id": "half-second",
+          "kind": "type",
+          "prompt": "Write the line that waits for half a second.",
+          "answer": "delay(500);",
+          "explanation": "One second is 1000 milliseconds, so half a second is 500."
+        },
+        {
+          "id": "blink-order",
+          "kind": "build",
+          "prompt": "Put the lines in order: turn the LED on for one second, then off for one second.",
+          "tiles": ["delay(1000);", "digitalWrite(13, LOW);", "delay(1);", "digitalWrite(13, HIGH);", "delay(1000);"],
+          "answer": ["digitalWrite(13, HIGH);", "delay(1000);", "digitalWrite(13, LOW);", "delay(1000);"],
+          "explanation": "On, wait, off, wait. Then loop() starts again from the top."
+        },
+        {
+          "id": "missing-delay",
+          "kind": "choice",
+          "prompt": "This is all the code in loop(). What do you see?",
+          "code": "digitalWrite(13, HIGH);\ndelay(1000);\ndigitalWrite(13, LOW);",
+          "options": ["The LED looks like it is always on", "The LED blinks once and stops", "The LED never turns on"],
+          "answer": "The LED looks like it is always on",
+          "explanation": "The LED turns off, but loop() starts again right away and turns it back on. It is too fast to see."
+        }
+      ]
+    }
+  ]
+}

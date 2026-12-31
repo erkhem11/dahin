@@ -1,0 +1,5 @@
+/* Only enough to be readable. The design comes in Stage 5. */
+body { max-width: 40rem; margin: 1rem auto; padding: 0 1rem; font-family: sans-serif; }
+pre { white-space: pre-wrap; }
+.text { white-space: pre-line; }
+.option { display: block; }
