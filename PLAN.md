@@ -93,7 +93,7 @@ Each Arduino lesson has a small on-screen circuit to try:
 - [x] **3. Content:** the other Arduino, French and Hindi lessons, and the on-screen circuits.
 - [x] **4. More screens:** Words and grammar, My words, Make a lesson, export and import.
 - [x] **5. Design:** good on a phone and laptop, dark mode, keyboard use.
-- [ ] **6. GitHub:** README with screenshots, a check for secrets, automatic tests, and a live demo. Only after the owner says yes.
+- [x] **6. GitHub:** README with screenshots, a check for secrets, automatic tests, and a live demo. Only after the owner says yes.
 
 ## Done means
 
