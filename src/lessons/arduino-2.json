@@ -1,0 +1,160 @@
+{
+  "id": "arduino-2",
+  "subject": "arduino",
+  "title": "Read a button",
+  "pages": [
+    {
+      "title": "A pin can also listen",
+      "text": "An input pin does not send power out. It checks if the voltage on the pin is HIGH or LOW. digitalRead() gives you the answer.",
+      "examples": [
+        {
+          "text": "digitalRead(2)",
+          "meaning": "check pin 2, the answer is HIGH or LOW"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-pin",
+          "kind": "type",
+          "prompt": "Write the code that reads pin 2.",
+          "answer": "digitalRead(2)",
+          "explanation": "digitalRead only needs the pin number. It gives back HIGH or LOW."
+        },
+        {
+          "id": "read-values",
+          "kind": "choice",
+          "prompt": "What can digitalRead() give back?",
+          "options": [
+            "Any number from 0 to 1023",
+            "HIGH or LOW",
+            "The number of button presses"
+          ],
+          "answer": "HIGH or LOW",
+          "explanation": "A digital pin only knows two states."
+        }
+      ]
+    },
+    {
+      "title": "Wire the button",
+      "text": "Connect one side of the button to pin 2 and the other side to GND. If your button has four legs, use two legs that are diagonal from each other. Pressing the button connects pin 2 to GND.",
+      "questions": [
+        {
+          "id": "pressed-connects",
+          "kind": "choice",
+          "prompt": "The button is between pin 2 and GND. What happens when you press it?",
+          "options": [
+            "Pin 2 is connected to 5V",
+            "Pin 2 is connected to GND",
+            "Pin 2 is turned off"
+          ],
+          "answer": "Pin 2 is connected to GND",
+          "explanation": "A button joins its two sides together, so pin 2 touches GND."
+        },
+        {
+          "id": "four-legs",
+          "kind": "choice",
+          "prompt": "Your button has four legs. Which two are the safest choice?",
+          "options": [
+            "Two diagonal legs",
+            "Any two legs",
+            "Two legs that are always joined"
+          ],
+          "answer": "Two diagonal legs",
+          "explanation": "Some legs are always joined inside the button. Diagonal legs are only joined when you press it."
+        }
+      ]
+    },
+    {
+      "title": "Why we need INPUT_PULLUP",
+      "text": "With pinMode(2, INPUT), nothing holds the pin at HIGH or LOW while the button is not pressed. The pin is \"floating\" and can read either one at random. INPUT_PULLUP turns on a small resistor inside the chip that holds the pin at HIGH. Pressing the button pulls it down to LOW.",
+      "circuit": "button",
+      "tables": [
+        {
+          "title": "What pin 2 reads",
+          "headers": [
+            "Mode",
+            "Not pressed",
+            "Pressed"
+          ],
+          "rows": [
+            [
+              "INPUT",
+              "can be either",
+              "LOW"
+            ],
+            [
+              "INPUT_PULLUP",
+              "HIGH",
+              "LOW"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "pullup-mode",
+          "kind": "type",
+          "prompt": "Write the line that sets pin 2 as an input with the inside resistor on.",
+          "answer": "pinMode(2, INPUT_PULLUP);",
+          "explanation": "INPUT_PULLUP holds the pin at HIGH until something pulls it LOW."
+        },
+        {
+          "id": "pullup-pressed",
+          "kind": "choice",
+          "prompt": "You use INPUT_PULLUP and a button to GND. What does the pin read while the button is pressed?",
+          "options": [
+            "HIGH",
+            "LOW",
+            "A random value"
+          ],
+          "answer": "LOW",
+          "explanation": "It feels backwards: pressed is LOW, not pressed is HIGH."
+        },
+        {
+          "id": "floating",
+          "kind": "choice",
+          "prompt": "You use plain INPUT with the same button and no extra resistor. What does the pin read when the button is not pressed?",
+          "options": [
+            "Always HIGH",
+            "Always LOW",
+            "It can be either"
+          ],
+          "answer": "It can be either",
+          "explanation": "The pin is floating, because nothing holds it at one value."
+        }
+      ]
+    },
+    {
+      "title": "Use the button",
+      "text": "if checks something and picks what to do. Use == to compare two values. One = sign is different: it stores a value.",
+      "code": "void setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}",
+      "questions": [
+        {
+          "id": "compare",
+          "kind": "choice",
+          "prompt": "Which line checks if the button is pressed? The pin uses INPUT_PULLUP.",
+          "options": [
+            "if (digitalRead(2) == LOW)",
+            "if (digitalRead(2) == HIGH)",
+            "if (digitalRead(2) = LOW)"
+          ],
+          "answer": "if (digitalRead(2) == LOW)",
+          "explanation": "Pressed is LOW with INPUT_PULLUP, and == compares."
+        },
+        {
+          "id": "swap",
+          "kind": "choice",
+          "prompt": "What happens if you change LOW to HIGH inside the if in this code?",
+          "options": [
+            "The LED is on until you press the button",
+            "The LED never turns on",
+            "The code does not compile"
+          ],
+          "answer": "The LED is on until you press the button",
+          "explanation": "HIGH means not pressed, so the LED is on while you leave the button alone.",
+          "code": "if (digitalRead(2) == LOW) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}"
+        }
+      ]
+    }
+  ]
+}

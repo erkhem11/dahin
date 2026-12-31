@@ -1,0 +1,227 @@
+{
+  "id": "hindi-1",
+  "subject": "hindi",
+  "title": "Say who you are",
+  "pages": [
+    {
+      "title": "The verb goes last",
+      "text": "English says \"I am a student\". Hindi puts the verb at the end: \"I student am\". Hindi also has no word for \"the\", and you don't need a word for \"a\" here.",
+      "words": [
+        {
+          "id": "main",
+          "term": "main",
+          "meaning": "I",
+          "script": "मैं"
+        },
+        {
+          "id": "hoon",
+          "term": "hoon",
+          "meaning": "am",
+          "script": "हूँ",
+          "alsoAccept": [
+            "hu"
+          ]
+        },
+        {
+          "id": "aur",
+          "term": "aur",
+          "meaning": "and",
+          "script": "और"
+        }
+      ],
+      "questions": [
+        {
+          "id": "i-am-student",
+          "kind": "build",
+          "prompt": "Make the sentence: I am a student.",
+          "tiles": [
+            "student",
+            "hai",
+            "Main",
+            "hoon",
+            "hain"
+          ],
+          "answer": [
+            "Main",
+            "student",
+            "hoon"
+          ],
+          "explanation": "The verb goes last, and main uses hoon."
+        },
+        {
+          "id": "i-am-sam",
+          "kind": "type",
+          "prompt": "Write in Hindi: I am Sam.",
+          "answer": "Main Sam hoon.",
+          "explanation": "main and hoon go together."
+        }
+      ]
+    },
+    {
+      "title": "Two ways to say \"you\"",
+      "text": "aap is polite. Use it with older people, teachers and people you don't know. tum is for friends. Each one has its own verb. If you are not sure, use aap.",
+      "words": [
+        {
+          "id": "aap",
+          "term": "aap",
+          "meaning": "you (polite)",
+          "script": "आप"
+        },
+        {
+          "id": "tum",
+          "term": "tum",
+          "meaning": "you (a friend)",
+          "script": "तुम"
+        },
+        {
+          "id": "hain",
+          "term": "hain",
+          "meaning": "are (with aap)",
+          "script": "हैं"
+        },
+        {
+          "id": "ho",
+          "term": "ho",
+          "meaning": "are (with tum)",
+          "script": "हो"
+        },
+        {
+          "id": "hai",
+          "term": "hai",
+          "meaning": "is",
+          "script": "है"
+        }
+      ],
+      "tables": [
+        {
+          "title": "to be, right now",
+          "headers": [
+            "Person",
+            "Verb"
+          ],
+          "rows": [
+            [
+              "main (I)",
+              "hoon"
+            ],
+            [
+              "tum (you)",
+              "ho"
+            ],
+            [
+              "aap (you, polite)",
+              "hain"
+            ],
+            [
+              "one person or thing",
+              "hai"
+            ],
+            [
+              "more than one",
+              "hain"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "teacher",
+          "kind": "choice",
+          "prompt": "You are talking to your teacher. Which one means \"You are here\"?",
+          "options": [
+            "Tum yahaan ho.",
+            "Aap yahaan hain.",
+            "Aap yahaan ho."
+          ],
+          "answer": "Aap yahaan hain.",
+          "explanation": "aap is polite and goes with hain. yahaan means \"here\"."
+        },
+        {
+          "id": "sam-is",
+          "kind": "choice",
+          "prompt": "Which word finishes \"Sam student ___\" (Sam is a student)?",
+          "options": [
+            "hoon",
+            "hai",
+            "ho"
+          ],
+          "answer": "hai",
+          "explanation": "hai means \"is\". Use it for one person or thing."
+        }
+      ]
+    },
+    {
+      "title": "Ask a question",
+      "text": "kya means \"what\". In \"what\" questions it goes just before the verb. At the start of a sentence, kya turns it into a yes or no question.",
+      "words": [
+        {
+          "id": "naam",
+          "term": "naam",
+          "meaning": "name",
+          "script": "नाम"
+        },
+        {
+          "id": "kya",
+          "term": "kya",
+          "meaning": "what",
+          "script": "क्या"
+        },
+        {
+          "id": "mera-naam",
+          "term": "mera naam",
+          "meaning": "my name",
+          "script": "मेरा नाम"
+        },
+        {
+          "id": "aapka-naam",
+          "term": "aapka naam",
+          "meaning": "your name (polite)",
+          "script": "आपका नाम"
+        }
+      ],
+      "examples": [
+        {
+          "text": "Mera naam Sam hai.",
+          "meaning": "My name is Sam."
+        },
+        {
+          "text": "Aapka naam kya hai?",
+          "meaning": "What is your name?"
+        },
+        {
+          "text": "Kya Sam yahaan hai?",
+          "meaning": "Is Sam here?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "your-name",
+          "kind": "type",
+          "prompt": "Write in Hindi, politely: What is your name?",
+          "answer": "Aapka naam kya hai?",
+          "explanation": "aapka means \"your\" (polite). kya goes just before hai."
+        },
+        {
+          "id": "are-you-student",
+          "kind": "build",
+          "prompt": "Make the question, politely: Are you a student?",
+          "tiles": [
+            "student",
+            "aap",
+            "hai",
+            "hain",
+            "hoon",
+            "Kya"
+          ],
+          "answer": [
+            "Kya",
+            "aap",
+            "student",
+            "hain"
+          ],
+          "explanation": "kya at the start makes a yes or no question."
+        }
+      ]
+    }
+  ]
+}

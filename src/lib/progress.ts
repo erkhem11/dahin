@@ -1,16 +1,18 @@
-import type { Lesson, Question, Subject } from "./schema";
+import type { Lesson, Subject } from "./schema";
 import { isDue, newCard, type Card } from "./srs";
 import type { Progress } from "./store";
+import { lessonQuestions, reviewQuestions, type ShownQuestion } from "./words";
 
-export function cardId(lesson: Lesson, question: Question): string {
+// A word question has the id "word/<word id>". Other ids cannot contain "/", so they never clash.
+export function cardId(lesson: Lesson, question: { id: string }): string {
   return `${lesson.id}/${question.id}`;
 }
 
-// Adds a card for each question that has none yet. Existing cards keep their box and date.
+// Adds a card for each word and question that has none yet. Existing cards keep their box and date.
 export function finishLesson(progress: Progress, lesson: Lesson, today: string): Progress {
   const existing = new Set(progress.cards.map((card) => card.id));
   const added = lesson.pages
-    .flatMap((page) => page.questions)
+    .flatMap((page) => lessonQuestions(lesson, page))
     .map((question) => cardId(lesson, question))
     .filter((id) => !existing.has(id))
     .map((id) => newCard(id, today));
@@ -29,12 +31,12 @@ export function replaceCard(progress: Progress, changed: Card): Progress {
   };
 }
 
-export type FoundQuestion = { subject: Subject; question: Question };
+export type FoundQuestion = { subject: Subject; question: ShownQuestion };
 
 export function findQuestion(lessons: Lesson[], id: string): FoundQuestion | null {
   for (const lesson of lessons) {
     for (const page of lesson.pages) {
-      for (const question of page.questions) {
+      for (const question of reviewQuestions(lesson.subject, page)) {
         if (cardId(lesson, question) === id) return { subject: lesson.subject, question };
       }
     }

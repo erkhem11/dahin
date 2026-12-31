@@ -1,0 +1,194 @@
+{
+  "id": "hindi-3",
+  "subject": "hindi",
+  "title": "Where things are",
+  "pages": [
+    {
+      "title": "in and on come after the noun",
+      "text": "English says \"on the table\". Hindi says \"table on\". Be careful with mein (in) and main (I). They look almost the same in Roman letters.",
+      "words": [
+        {
+          "id": "mein",
+          "term": "mein",
+          "meaning": "in",
+          "script": "में"
+        },
+        {
+          "id": "par",
+          "term": "par",
+          "meaning": "on",
+          "script": "पर",
+          "alsoAccept": [
+            "pe"
+          ]
+        },
+        {
+          "id": "mez",
+          "term": "mez",
+          "meaning": "table (feminine)",
+          "script": "मेज़",
+          "alsoAccept": [
+            "mej"
+          ]
+        },
+        {
+          "id": "shahar",
+          "term": "shahar",
+          "meaning": "city (masculine)",
+          "script": "शहर",
+          "alsoAccept": [
+            "shehar",
+            "shahr"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "in-house",
+          "kind": "type",
+          "prompt": "Write in Hindi: in the house.",
+          "answer": "ghar mein",
+          "explanation": "mein comes after ghar."
+        },
+        {
+          "id": "book-on-table",
+          "kind": "type",
+          "prompt": "Write in Hindi: The book is on the table.",
+          "answer": "Kitaab mez par hai.",
+          "explanation": "The thing comes first, then the place, then the verb.",
+          "alsoAccept": [
+            "Kitaab mej par hai"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Some nouns change before these words",
+      "text": "Masculine nouns that end in -aa change to -e before mein, par and se. So kamra becomes kamre. Nouns like ghar, kitaab and mez stay the same.",
+      "examples": [
+        {
+          "text": "Chaabi kamre mein hai.",
+          "meaning": "The key is in the room."
+        },
+        {
+          "text": "Chaabi mez par hai.",
+          "meaning": "The key is on the table."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Before mein, par and se",
+          "headers": [
+            "Word",
+            "Changes to"
+          ],
+          "rows": [
+            [
+              "kamra (room)",
+              "kamre"
+            ],
+            [
+              "ghar (house)",
+              "ghar"
+            ],
+            [
+              "kitaab (book)",
+              "kitaab"
+            ],
+            [
+              "mez (table)",
+              "mez"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "in-room",
+          "kind": "type",
+          "prompt": "Write in Hindi: in the room.",
+          "answer": "kamre mein",
+          "explanation": "kamra ends in -aa, so it becomes kamre."
+        },
+        {
+          "id": "in-city",
+          "kind": "choice",
+          "prompt": "Which one means \"in the city\"?",
+          "options": [
+            "shahare mein",
+            "shahar mein",
+            "mein shahar"
+          ],
+          "answer": "shahar mein",
+          "explanation": "shahar does not end in -aa, so it stays the same."
+        }
+      ]
+    },
+    {
+      "title": "Ask where, and say where you are from",
+      "text": "kahaan means \"where\". It goes just before the verb. se means \"from\", and it also comes after the place.",
+      "words": [
+        {
+          "id": "se",
+          "term": "se",
+          "meaning": "from",
+          "script": "से"
+        },
+        {
+          "id": "kahaan",
+          "term": "kahaan",
+          "meaning": "where",
+          "script": "कहाँ"
+        },
+        {
+          "id": "yahaan",
+          "term": "yahaan",
+          "meaning": "here",
+          "script": "यहाँ"
+        },
+        {
+          "id": "vahaan",
+          "term": "vahaan",
+          "meaning": "there",
+          "script": "वहाँ"
+        }
+      ],
+      "questions": [
+        {
+          "id": "where-key",
+          "kind": "type",
+          "prompt": "Write in Hindi: Where is the key?",
+          "answer": "Chaabi kahaan hai?",
+          "explanation": "kahaan goes just before hai."
+        },
+        {
+          "id": "from-canada",
+          "kind": "build",
+          "prompt": "Make the sentence: I am from Canada.",
+          "tiles": [
+            "se",
+            "hai",
+            "Main",
+            "hoon",
+            "mein",
+            "Canada"
+          ],
+          "answer": [
+            "Main",
+            "Canada",
+            "se",
+            "hoon"
+          ],
+          "explanation": "se comes after Canada, and main uses hoon."
+        },
+        {
+          "id": "where-from",
+          "kind": "type",
+          "prompt": "Write in Hindi, politely: Where are you from?",
+          "answer": "Aap kahaan se hain?",
+          "explanation": "kahaan se means \"from where\". aap uses hain."
+        }
+      ]
+    }
+  ]
+}

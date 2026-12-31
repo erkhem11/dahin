@@ -1,22 +1,11 @@
-import type { Lesson } from "../lib/schema";
-
-type Page = Lesson["pages"][number];
+import { CircuitView } from "../circuits/CircuitView";
+import type { Page } from "../lib/schema";
 
 export function PageContent({ page }: { page: Page }) {
   return (
     <>
       <p className="text">{page.text}</p>
       {page.code && <pre>{page.code}</pre>}
-
-      {page.words.length > 0 && (
-        <ul>
-          {page.words.map((word, index) => (
-            <li key={index}>
-              <strong>{word.term}</strong> {word.script && <small>{word.script}</small>} {word.meaning}
-            </li>
-          ))}
-        </ul>
-      )}
 
       {page.tables.map((table, index) => (
         <table key={index}>
@@ -45,6 +34,18 @@ export function PageContent({ page }: { page: Page }) {
           {page.examples.map((example, index) => (
             <li key={index}>
               <code>{example.text}</code>: {example.meaning}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {page.circuit && <CircuitView circuit={page.circuit} />}
+
+      {page.words.length > 0 && (
+        <ul>
+          {page.words.map((word) => (
+            <li key={word.id}>
+              <strong>{word.term}</strong> {word.script && <small lang="hi">{word.script}</small>} {word.meaning}
             </li>
           ))}
         </ul>

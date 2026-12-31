@@ -25,6 +25,33 @@ test("repeating a lesson does not reset its cards", () => {
   expect(finishLesson(reviewed, arduino, "2027-01-05")).toEqual(reviewed);
 });
 
+test("words become cards that never clash with questions", () => {
+  const french = lessons.find((lesson) => lesson.id === "french-1") as Lesson;
+  const page = french.pages[0]!;
+  const word = { ...page.words[0]!, id: "same" };
+  const question = { ...page.questions[0]!, id: "same" };
+  const lesson = { ...french, pages: [{ ...page, words: [word], questions: [question] }] };
+
+  const ids = finishLesson(emptyProgress(), lesson, today).cards.map((card) => card.id);
+  expect(ids).toEqual(["french-1/word/same", "french-1/same"]);
+  expect(findQuestion([lesson], "french-1/word/same")?.question.answer).toBe(word.term);
+  expect(findQuestion([lesson], "french-1/same")?.question.answer).toBe(question.answer);
+});
+
+test("finishing again after the lesson grew adds only the new cards", () => {
+  const french = lessons.find((lesson) => lesson.id === "french-1") as Lesson;
+  const smaller = { ...french, pages: french.pages.slice(0, 1) };
+  const before = finishLesson(emptyProgress(), smaller, today);
+  const reviewed = replaceCard(before, { id: "french-1/word/ici", box: 3, due: "2027-01-20" });
+  const after = finishLesson(reviewed, french, "2027-01-05");
+
+  expect(after.cards.slice(0, before.cards.length)).toEqual(reviewed.cards);
+  const added = after.cards.slice(before.cards.length);
+  expect(added.map((card) => card.id)).toContain("french-1/word/aussi");
+  expect(added.every((card) => card.box === 1 && card.due === "2027-01-06")).toBe(true);
+  expect(after.finishedLessons).toEqual(["french-1"]);
+});
+
 test("only due cards with a known question are reviewed", () => {
   const finished = finishLesson(emptyProgress(), arduino, today);
   const later = replaceCard(finished, { id: "arduino-1/pin-mode", box: 2, due: "2027-01-04" });

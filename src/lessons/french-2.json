@@ -1,0 +1,189 @@
+{
+  "id": "french-2",
+  "subject": "french",
+  "title": "The, a and some",
+  "pages": [
+    {
+      "title": "Every noun is masculine or feminine",
+      "text": "French nouns have a gender, even things like tables. Masculine nouns use le (the) and un (a). Feminine nouns use la (the) and une (a). You often can't guess the gender, so learn the little word together with the noun.",
+      "words": [
+        {
+          "id": "le-livre",
+          "term": "le livre",
+          "meaning": "the book"
+        },
+        {
+          "id": "la-maison",
+          "term": "la maison",
+          "meaning": "the house"
+        },
+        {
+          "id": "la-table",
+          "term": "la table",
+          "meaning": "the table"
+        },
+        {
+          "id": "le-pain",
+          "term": "le pain",
+          "meaning": "the bread"
+        },
+        {
+          "id": "la-cle",
+          "term": "la clé",
+          "meaning": "the key",
+          "alsoAccept": [
+            "la clef"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "a-house",
+          "kind": "type",
+          "prompt": "Write in French: a house.",
+          "answer": "une maison",
+          "explanation": "la maison is feminine, so \"a\" is une."
+        },
+        {
+          "id": "a-book",
+          "kind": "choice",
+          "prompt": "Which one means \"a book\"?",
+          "options": [
+            "une livre",
+            "un livre",
+            "le livre"
+          ],
+          "answer": "un livre",
+          "explanation": "livre is masculine here. le livre means \"the book\"."
+        }
+      ]
+    },
+    {
+      "title": "l' before a vowel",
+      "text": "le and la both become l' before a vowel sound. Most words that start with h work this way too. This hides the gender, so it helps to learn those words with un or une.",
+      "words": [
+        {
+          "id": "l-eau",
+          "term": "l'eau",
+          "meaning": "the water"
+        },
+        {
+          "id": "l-ami",
+          "term": "l'ami",
+          "meaning": "the friend (a man)"
+        },
+        {
+          "id": "l-amie",
+          "term": "l'amie",
+          "meaning": "the friend (a woman)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "water",
+          "kind": "choice",
+          "prompt": "Which one means \"the water\"?",
+          "options": [
+            "la eau",
+            "le eau",
+            "l'eau"
+          ],
+          "answer": "l'eau",
+          "explanation": "eau starts with a vowel, so la becomes l'."
+        },
+        {
+          "id": "a-friend",
+          "kind": "type",
+          "prompt": "Write in French: a friend (a man).",
+          "answer": "un ami",
+          "explanation": "un does not change before a vowel when you write it."
+        }
+      ]
+    },
+    {
+      "title": "More than one",
+      "text": "For more than one thing, le, la and l' all become les. un and une become des, which means \"some\". Most nouns add -s.",
+      "words": [
+        {
+          "id": "voici",
+          "term": "voici",
+          "meaning": "here is"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Little words before a noun",
+          "headers": [
+            "Noun",
+            "the",
+            "a / some"
+          ],
+          "rows": [
+            [
+              "Masculine",
+              "le",
+              "un"
+            ],
+            [
+              "Feminine",
+              "la",
+              "une"
+            ],
+            [
+              "Before a vowel",
+              "l'",
+              "un / une"
+            ],
+            [
+              "More than one",
+              "les",
+              "des"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "the-keys",
+          "kind": "type",
+          "prompt": "Write in French: the keys.",
+          "answer": "les clés",
+          "explanation": "les works for both genders. The noun gets -s.",
+          "alsoAccept": [
+            "les clefs"
+          ]
+        },
+        {
+          "id": "some-books",
+          "kind": "choice",
+          "prompt": "Which one means \"some books\"?",
+          "options": [
+            "les livres",
+            "des livres",
+            "un livres"
+          ],
+          "answer": "des livres",
+          "explanation": "des is the plural of un and une."
+        },
+        {
+          "id": "here-is-key",
+          "kind": "build",
+          "prompt": "Make the sentence: Here is the key.",
+          "tiles": [
+            "la",
+            "clé",
+            "les",
+            "le",
+            "Voici"
+          ],
+          "answer": [
+            "Voici",
+            "la",
+            "clé"
+          ],
+          "explanation": "clé is feminine, so it is la clé."
+        }
+      ]
+    }
+  ]
+}

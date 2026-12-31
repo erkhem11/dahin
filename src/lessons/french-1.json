@@ -1,0 +1,219 @@
+{
+  "id": "french-1",
+  "subject": "french",
+  "title": "Say who you are",
+  "pages": [
+    {
+      "title": "être: I am, you are, he is",
+      "text": "être means \"to be\". The verb changes with the person, just like \"am\", \"are\" and \"is\" in English. Use tu with one friend or family member.",
+      "words": [
+        {
+          "id": "je-suis",
+          "term": "je suis",
+          "meaning": "I am"
+        },
+        {
+          "id": "tu-es",
+          "term": "tu es",
+          "meaning": "you are (one friend)"
+        },
+        {
+          "id": "il-est",
+          "term": "il est",
+          "meaning": "he is"
+        },
+        {
+          "id": "elle-est",
+          "term": "elle est",
+          "meaning": "she is"
+        },
+        {
+          "id": "ici",
+          "term": "ici",
+          "meaning": "here"
+        }
+      ],
+      "questions": [
+        {
+          "id": "i-am-here",
+          "kind": "type",
+          "prompt": "Write in French: I am here.",
+          "answer": "Je suis ici.",
+          "explanation": "suis is only used with je."
+        },
+        {
+          "id": "she",
+          "kind": "choice",
+          "prompt": "Which one means \"she is\"?",
+          "options": [
+            "elle es",
+            "elle est",
+            "elle suis"
+          ],
+          "answer": "elle est",
+          "explanation": "il and elle both use est."
+        }
+      ]
+    },
+    {
+      "title": "être: we are, you are, they are",
+      "text": "Use vous for more than one person, or to be polite to one person. Use ils for a group of men or a mixed group, and elles for a group of only women.",
+      "words": [
+        {
+          "id": "nous-sommes",
+          "term": "nous sommes",
+          "meaning": "we are"
+        },
+        {
+          "id": "vous-etes",
+          "term": "vous êtes",
+          "meaning": "you are (polite, or a group)"
+        },
+        {
+          "id": "ils-sont",
+          "term": "ils sont",
+          "meaning": "they are (men, or a mixed group)"
+        },
+        {
+          "id": "elles-sont",
+          "term": "elles sont",
+          "meaning": "they are (only women)"
+        }
+      ],
+      "tables": [
+        {
+          "title": "être (to be)",
+          "headers": [
+            "Person",
+            "Verb"
+          ],
+          "rows": [
+            [
+              "je",
+              "suis"
+            ],
+            [
+              "tu",
+              "es"
+            ],
+            [
+              "il / elle",
+              "est"
+            ],
+            [
+              "nous",
+              "sommes"
+            ],
+            [
+              "vous",
+              "êtes"
+            ],
+            [
+              "ils / elles",
+              "sont"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "polite",
+          "kind": "choice",
+          "prompt": "You are talking politely to one person you don't know. Which one do you use?",
+          "options": [
+            "tu es",
+            "vous êtes",
+            "ils sont"
+          ],
+          "answer": "vous êtes",
+          "explanation": "vous is polite for one person, and normal for a group."
+        },
+        {
+          "id": "we-are-here",
+          "kind": "build",
+          "prompt": "Make the sentence: We are here.",
+          "tiles": [
+            "Nous",
+            "êtes",
+            "sont",
+            "sommes",
+            "ici"
+          ],
+          "answer": [
+            "Nous",
+            "sommes",
+            "ici"
+          ],
+          "explanation": "nous always goes with sommes."
+        }
+      ]
+    },
+    {
+      "title": "Describe yourself",
+      "text": "A describing word matches the person. For a woman, you usually add -e. For a group, you usually add -s. With jobs, French leaves out \"a\": you say \"I am student\".",
+      "words": [
+        {
+          "id": "fatigue",
+          "term": "fatigué",
+          "meaning": "tired (a man)"
+        },
+        {
+          "id": "pret",
+          "term": "prêt",
+          "meaning": "ready (a man)"
+        },
+        {
+          "id": "aussi",
+          "term": "aussi",
+          "meaning": "also"
+        }
+      ],
+      "examples": [
+        {
+          "text": "Il est fatigué.",
+          "meaning": "He is tired."
+        },
+        {
+          "text": "Elle est prête.",
+          "meaning": "She is ready."
+        },
+        {
+          "text": "Je suis étudiante.",
+          "meaning": "I am a student. (a woman)"
+        },
+        {
+          "text": "Moi aussi.",
+          "meaning": "Me too."
+        }
+      ],
+      "questions": [
+        {
+          "id": "she-tired",
+          "kind": "type",
+          "prompt": "Write in French: She is tired.",
+          "answer": "Elle est fatiguée.",
+          "explanation": "elle is feminine, so fatigué gets an extra -e."
+        },
+        {
+          "id": "student",
+          "kind": "type",
+          "prompt": "A man is speaking. Write in French: I am a student.",
+          "answer": "Je suis étudiant.",
+          "explanation": "There is no \"un\" before a job here."
+        },
+        {
+          "id": "group-ready",
+          "kind": "choice",
+          "prompt": "A group of men is speaking. Which one is right?",
+          "options": [
+            "Nous sommes prêts.",
+            "Nous sommes prêt.",
+            "Nous sommes prêtes."
+          ],
+          "answer": "Nous sommes prêts.",
+          "explanation": "A group of men needs -s. prêtes is for a group of only women."
+        }
+      ]
+    }
+  ]
+}

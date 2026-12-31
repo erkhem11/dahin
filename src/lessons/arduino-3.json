@@ -1,0 +1,154 @@
+{
+  "id": "arduino-3",
+  "subject": "arduino",
+  "title": "Dim an LED with a knob",
+  "pages": [
+    {
+      "title": "Some pins can measure",
+      "text": "Digital pins only see HIGH or LOW. The analog pins, A0 to A5 on an Uno, can measure in between. analogRead() turns 0 to 5 volts into a number from 0 to 1023.",
+      "tables": [
+        {
+          "title": "analogRead on an Uno",
+          "headers": [
+            "Voltage",
+            "Number"
+          ],
+          "rows": [
+            [
+              "0 V",
+              "0"
+            ],
+            [
+              "2.5 V",
+              "about 512"
+            ],
+            [
+              "5 V",
+              "1023"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-a0",
+          "kind": "type",
+          "prompt": "Write the code that measures pin A0.",
+          "answer": "analogRead(A0)",
+          "explanation": "analogRead gives a number from 0 to 1023."
+        },
+        {
+          "id": "half-voltage",
+          "kind": "choice",
+          "prompt": "Pin A0 gets about 2.5 volts on an Uno. What does analogRead(A0) give?",
+          "options": [
+            "About 2",
+            "About 512",
+            "About 1023"
+          ],
+          "answer": "About 512",
+          "explanation": "2.5 volts is half of 5, and half of 1023 is about 512."
+        }
+      ]
+    },
+    {
+      "title": "Wire the knob",
+      "text": "A knob like this is called a potentiometer. It has three legs. Connect one outer leg to 5V, the other outer leg to GND, and the middle leg to A0. Turning the knob changes the voltage on the middle leg.",
+      "questions": [
+        {
+          "id": "middle-leg",
+          "kind": "choice",
+          "prompt": "Where does the middle leg of the potentiometer go?",
+          "options": [
+            "5V",
+            "GND",
+            "A0"
+          ],
+          "answer": "A0",
+          "explanation": "The middle leg carries the voltage that changes."
+        },
+        {
+          "id": "swap-outer",
+          "kind": "choice",
+          "prompt": "What happens if you swap the two outer legs?",
+          "options": [
+            "The knob works in the other direction",
+            "The knob stops working",
+            "The Arduino is damaged"
+          ],
+          "answer": "The knob works in the other direction",
+          "explanation": "The ends are swapped, so turning right now lowers the number."
+        }
+      ]
+    },
+    {
+      "title": "Dim with fast blinking",
+      "text": "analogWrite() turns a pin on and off very fast. This is called PWM. More time on looks brighter. It takes a number from 0 (always off) to 255 (always on). On an Uno it only works on pins 3, 5, 6, 9, 10 and 11, marked with ~. Use pin 9 for the LED here, with its resistor.",
+      "questions": [
+        {
+          "id": "pwm-pin",
+          "kind": "choice",
+          "prompt": "Which of these Uno pins can dim an LED with analogWrite()?",
+          "options": [
+            "Pin 9",
+            "Pin 13",
+            "Pin 2"
+          ],
+          "answer": "Pin 9",
+          "explanation": "Pin 9 has the ~ mark. Pins 2 and 13 can only be fully on or off."
+        },
+        {
+          "id": "full-brightness",
+          "kind": "type",
+          "prompt": "Write the line that sets an LED on pin 9 to full brightness with analogWrite.",
+          "answer": "analogWrite(9, 255);",
+          "explanation": "255 is the highest value for analogWrite."
+        }
+      ]
+    },
+    {
+      "title": "Knob to LED",
+      "text": "analogRead goes up to 1023, but analogWrite only goes up to 255. Dividing by 4 makes the number fit: 1023 / 4 is 255 in Arduino code, because whole numbers drop the part after the point.",
+      "circuit": "knob",
+      "code": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  analogWrite(9, value / 4);\n}",
+      "questions": [
+        {
+          "id": "why-divide",
+          "kind": "choice",
+          "prompt": "Why do we divide by 4?",
+          "options": [
+            "To make the knob turn slower",
+            "To fit 0 to 1023 into 0 to 255",
+            "To save power"
+          ],
+          "answer": "To fit 0 to 1023 into 0 to 255",
+          "explanation": "1023 is about four times bigger than 255."
+        },
+        {
+          "id": "work-out",
+          "kind": "type",
+          "prompt": "analogRead(A0) gives 400. What number does analogWrite get in this code?",
+          "answer": "100",
+          "explanation": "400 / 4 is 100.",
+          "code": "int value = analogRead(A0);\nanalogWrite(9, value / 4);"
+        },
+        {
+          "id": "knob-order",
+          "kind": "build",
+          "prompt": "Put the loop in order: measure the knob, then set the LED on pin 9.",
+          "tiles": [
+            "digitalWrite(9, value);",
+            "analogWrite(A0, 9);",
+            "int value = analogRead(A0);",
+            "analogWrite(9, value / 4);"
+          ],
+          "answer": [
+            "int value = analogRead(A0);",
+            "analogWrite(9, value / 4);"
+          ],
+          "explanation": "First measure and store the value. Then use it."
+        }
+      ]
+    }
+  ]
+}

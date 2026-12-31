@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Lesson } from "../lib/schema";
+import { lessonQuestions } from "../lib/words";
 import { FocusHeading } from "./FocusHeading";
 import { PageContent } from "./PageContent";
 import { QuestionView } from "./QuestionView";
@@ -10,8 +11,8 @@ export function LessonScreen({ lesson, onFinish, onLeave }: Props) {
   const [current, setCurrent] = useState(0);
   const [answered, setAnswered] = useState<string[]>([]);
 
-  const page = lesson.pages[current];
-  const pageDone = page?.questions.every((question) => answered.includes(question.id)) ?? false;
+  const page = lesson.pages[current]!;
+  const pageDone = lessonQuestions(lesson, page).every((question) => answered.includes(question.id));
   const isLast = current === lesson.pages.length - 1;
 
   return (
@@ -27,7 +28,7 @@ export function LessonScreen({ lesson, onFinish, onLeave }: Props) {
           {index === current && <FocusHeading>{lessonPage.title}</FocusHeading>}
           <PageContent page={lessonPage} />
           <h2>Questions</h2>
-          {lessonPage.questions.map((question) => (
+          {lessonQuestions(lesson, lessonPage).map((question) => (
             <QuestionView
               key={question.id}
               subject={lesson.subject}

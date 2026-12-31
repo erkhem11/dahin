@@ -1,0 +1,216 @@
+{
+  "id": "french-3",
+  "subject": "french",
+  "title": "I have, I don't have",
+  "pages": [
+    {
+      "title": "avoir: to have",
+      "text": "avoir means \"to have\". je becomes j' before a vowel, so it is j'ai.",
+      "words": [
+        {
+          "id": "j-ai",
+          "term": "j'ai",
+          "meaning": "I have"
+        },
+        {
+          "id": "tu-as",
+          "term": "tu as",
+          "meaning": "you have (one friend)"
+        },
+        {
+          "id": "il-a",
+          "term": "il a",
+          "meaning": "he has"
+        },
+        {
+          "id": "nous-avons",
+          "term": "nous avons",
+          "meaning": "we have"
+        },
+        {
+          "id": "vous-avez",
+          "term": "vous avez",
+          "meaning": "you have (polite, or a group)"
+        },
+        {
+          "id": "ils-ont",
+          "term": "ils ont",
+          "meaning": "they have (men, or a mixed group)"
+        },
+        {
+          "id": "une-voiture",
+          "term": "une voiture",
+          "meaning": "a car"
+        },
+        {
+          "id": "un-chien",
+          "term": "un chien",
+          "meaning": "a dog"
+        }
+      ],
+      "tables": [
+        {
+          "title": "avoir (to have)",
+          "headers": [
+            "Person",
+            "Verb"
+          ],
+          "rows": [
+            [
+              "j'",
+              "ai"
+            ],
+            [
+              "tu",
+              "as"
+            ],
+            [
+              "il / elle",
+              "a"
+            ],
+            [
+              "nous",
+              "avons"
+            ],
+            [
+              "vous",
+              "avez"
+            ],
+            [
+              "ils / elles",
+              "ont"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "i-have-car",
+          "kind": "type",
+          "prompt": "Write in French: I have a car.",
+          "answer": "J'ai une voiture.",
+          "explanation": "voiture is feminine, so it is une voiture."
+        },
+        {
+          "id": "they-have",
+          "kind": "choice",
+          "prompt": "Which one means \"they have\"?",
+          "options": [
+            "ils ont",
+            "ils sont",
+            "ils avez"
+          ],
+          "answer": "ils ont",
+          "explanation": "ils sont means \"they are\". They look close, so be careful."
+        }
+      ]
+    },
+    {
+      "title": "French \"has\" hunger and age",
+      "text": "English says \"I am hungry\". French says \"I have hunger\". Age works the same way: you have your years.",
+      "words": [
+        {
+          "id": "faim",
+          "term": "avoir faim",
+          "meaning": "to be hungry"
+        },
+        {
+          "id": "soif",
+          "term": "avoir soif",
+          "meaning": "to be thirsty"
+        }
+      ],
+      "examples": [
+        {
+          "text": "J'ai soif.",
+          "meaning": "I am thirsty."
+        },
+        {
+          "text": "Tu as froid.",
+          "meaning": "You are cold."
+        },
+        {
+          "text": "J'ai vingt ans.",
+          "meaning": "I am twenty years old."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hungry",
+          "kind": "type",
+          "prompt": "Write in French: I am hungry.",
+          "answer": "J'ai faim.",
+          "explanation": "Use avoir, not être."
+        },
+        {
+          "id": "age",
+          "kind": "choice",
+          "prompt": "Which one means \"She is twenty years old\"?",
+          "options": [
+            "Elle est vingt ans.",
+            "Elle a vingt ans.",
+            "Elle a vingt."
+          ],
+          "answer": "Elle a vingt ans.",
+          "explanation": "Use avoir, and keep ans (years)."
+        }
+      ]
+    },
+    {
+      "title": "Say no with ne ... pas",
+      "text": "Put ne before the verb and pas after it. ne becomes n' before a vowel. After \"not have\", un, une and des usually become de. This does not happen with être.",
+      "examples": [
+        {
+          "text": "Il n'est pas ici.",
+          "meaning": "He is not here."
+        },
+        {
+          "text": "Tu n'as pas de clé.",
+          "meaning": "You don't have a key."
+        },
+        {
+          "text": "Ce n'est pas un livre.",
+          "meaning": "This is not a book."
+        }
+      ],
+      "questions": [
+        {
+          "id": "not-tired",
+          "kind": "type",
+          "prompt": "A man is speaking. Write in French: I am not tired.",
+          "answer": "Je ne suis pas fatigué.",
+          "explanation": "ne and pas go around the verb suis."
+        },
+        {
+          "id": "no-dog",
+          "kind": "build",
+          "prompt": "Make the sentence: I don't have a dog.",
+          "tiles": [
+            "n'ai",
+            "chien",
+            "un",
+            "pas",
+            "Je",
+            "de",
+            "ne"
+          ],
+          "answer": [
+            "Je",
+            "n'ai",
+            "pas",
+            "de",
+            "chien"
+          ],
+          "explanation": "un becomes de after \"not have\"."
+        },
+        {
+          "id": "no-car",
+          "kind": "type",
+          "prompt": "Write in French: We don't have a car.",
+          "answer": "Nous n'avons pas de voiture.",
+          "explanation": "ne becomes n' before avons, and une becomes de."
+        }
+      ]
+    }
+  ]
+}

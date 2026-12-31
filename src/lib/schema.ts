@@ -7,9 +7,11 @@ const text = z.string().trim().min(1, "must not be empty").max(5_000, "is too lo
 const id = z.string().max(60).regex(/^[a-z0-9-]+$/, "use only a-z, 0-9 and hyphens");
 
 const wordSchema = z.object({
+  id, // unique among the words of the lesson
   term: text, // French nouns include the article: "une pomme"
   meaning: text,
   script: text.optional(), // Hindi script, shown small
+  alsoAccept: z.array(text).default([]),
 });
 
 const tableSchema = z
@@ -76,6 +78,8 @@ function hasAllTiles(tiles: string[], answer: string[]): boolean {
 
 const questionSchema = z.discriminatedUnion("kind", [choiceSchema, typeSchema, buildSchema]);
 
+const circuitSchema = z.enum(["blink", "button", "knob"]);
+
 const pageSchema = z.object({
   title: text,
   text,
@@ -83,6 +87,7 @@ const pageSchema = z.object({
   tables: z.array(tableSchema).default([]),
   examples: z.array(exampleSchema).default([]),
   code: text.optional(),
+  circuit: circuitSchema.optional(),
   questions: z.array(questionSchema).min(1),
 });
 
@@ -96,19 +101,24 @@ export const lessonSchema = z
     pages: z.array(pageSchema).min(1).max(20),
   })
   .superRefine((lesson, context) => {
-    const seen = new Set<string>();
-    lesson.pages.forEach((page, p) => {
-      page.questions.forEach((question, q) => {
-        if (seen.has(question.id)) {
-          const path = ["pages", p, "questions", q, "id"];
-          context.addIssue({ code: "custom", path, message: `"${question.id}" is used twice` });
-        }
-        seen.add(question.id);
+    for (const list of ["words", "questions"] as const) {
+      const seen = new Set<string>();
+      lesson.pages.forEach((page, p) => {
+        page[list].forEach((item, i) => {
+          if (seen.has(item.id)) {
+            const path = ["pages", p, list, i, "id"];
+            context.addIssue({ code: "custom", path, message: `"${item.id}" is used twice` });
+          }
+          seen.add(item.id);
+        });
       });
-    });
+    }
   });
 
 export type Subject = z.infer<typeof subjectSchema>;
+export type Word = z.infer<typeof wordSchema>;
+export type Circuit = z.infer<typeof circuitSchema>;
+export type Page = z.infer<typeof pageSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
 export type LessonResult = { ok: true; lesson: Lesson } | { ok: false; error: string };

@@ -40,10 +40,11 @@ describe("good lessons", () => {
 
   test("accepts words, tables, examples and code", () => {
     const page = {
-      words: [{ term: "delay", meaning: "wait" }],
+      words: [{ id: "delay", term: "delay", meaning: "wait", alsoAccept: ["delay()"] }],
       tables: [{ title: "Levels", headers: ["Name", "LED"], rows: [["HIGH", "on"], ["LOW", "off"]] }],
       examples: [{ text: "delay(500)", meaning: "wait half a second" }],
       code: "delay(500);",
+      circuit: "blink",
     };
     const result = readLesson(JSON.stringify(lessonWith(choice, page)));
     expect(result).toMatchObject({ ok: true, lesson: { pages: [page] } });
@@ -104,6 +105,21 @@ describe("bad pasted lessons", () => {
     const lesson = lessonWith(choice);
     const error = errorFor({ ...lesson, pages: [...lesson.pages, ...lesson.pages] });
     expect(error).toBe('pages 2 > questions 1 > id: "led-mode" is used twice');
+  });
+
+  test("a word without an id", () => {
+    const words = [{ term: "delay", meaning: "wait" }];
+    expect(errorFor(lessonWith(choice, { words }))).toContain("words 1 > id");
+  });
+
+  test("the same word id twice", () => {
+    const word = { id: "delay", term: "delay", meaning: "wait" };
+    const error = errorFor(lessonWith(choice, { words: [word, word] }));
+    expect(error).toBe('pages 1 > words 2 > id: "delay" is used twice');
+  });
+
+  test("an unknown circuit", () => {
+    expect(errorFor(lessonWith(choice, { circuit: "motor" }))).toContain("pages 1 > circuit");
   });
 
   test("a lesson that is too big", () => {

@@ -3,3 +3,6 @@ body { max-width: 40rem; margin: 1rem auto; padding: 0 1rem; font-family: sans-s
 pre { white-space: pre-wrap; }
 .text { white-space: pre-line; }
 .option { display: block; }
+svg { display: block; width: 100%; max-width: 30rem; font-size: 14px; }
+.slider, .slider input { display: block; width: 100%; max-width: 30rem; }
+.hold { padding: 1rem; touch-action: none; user-select: none; -webkit-user-select: none; }

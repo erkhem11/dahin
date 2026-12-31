@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { checkAnswer, matchedAnswer, type CheckResult } from "../lib/check";
-import type { Question, Subject } from "../lib/schema";
+import type { CheckResult } from "../lib/check";
+import { answerText, checkQuestion, correctSpelling } from "../lib/question";
+import type { Subject } from "../lib/schema";
+import type { ShownQuestion } from "../lib/words";
 import { BuildInput, ChoiceInput, TypeInput } from "./inputs";
-
-type TypeQuestion = Extract<Question, { kind: "type" }>;
 
 type Props = {
   subject: Subject;
-  question: Question;
+  question: ShownQuestion;
   onAnswer: (correct: boolean) => void;
   // Only in reviews:
   onCountAsRight?: () => void;
@@ -72,7 +72,9 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
                 <pre>{result.correct ? correctSpelling(subject, question, given) : answerText(question)}</pre>
               </>
             )}
-            <p>{question.explanation}</p>
+            <p>
+              {question.explanation} {question.script && <small lang="hi">{question.script}</small>}
+            </p>
           </div>
           {onNext && (
             <button type="button" onClick={onNext}>
@@ -88,24 +90,4 @@ export function QuestionView({ subject, question, onAnswer, onCountAsRight, onNe
       )}
     </form>
   );
-}
-
-function checkQuestion(subject: Subject, question: Question, given: string): CheckResult {
-  if (question.kind === "type") {
-    return checkAnswer(subject, given, acceptedAnswers(question));
-  }
-  return { correct: given === answerText(question), showSpelling: false };
-}
-
-function acceptedAnswers(question: TypeQuestion): string[] {
-  return [question.answer, ...question.alsoAccept];
-}
-
-function correctSpelling(subject: Subject, question: Question, given: string): string {
-  if (question.kind !== "type") return answerText(question);
-  return matchedAnswer(subject, given, acceptedAnswers(question)) ?? question.answer;
-}
-
-function answerText(question: Question): string {
-  return question.kind === "build" ? question.answer.join("\n") : question.answer;
 }

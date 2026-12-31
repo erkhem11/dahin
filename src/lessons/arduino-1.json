@@ -76,6 +76,7 @@
     },
     {
       "title": "Make it blink",
+      "circuit": "blink",
       "text": "delay() makes the program wait. The number is in milliseconds, so 1000 is one second. To see a blink, wait after you turn the LED on and wait again after you turn it off.",
       "code": "void loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}",
       "questions": [

@@ -1,0 +1,204 @@
+{
+  "id": "hindi-2",
+  "subject": "hindi",
+  "title": "My house, my book",
+  "pages": [
+    {
+      "title": "Nouns are masculine or feminine",
+      "text": "Hindi nouns have a gender. Many words that end in -aa are masculine, like kamra. Many words that end in -ee are feminine, like chaabi. There are exceptions, so learn the gender with each word.",
+      "words": [
+        {
+          "id": "ghar",
+          "term": "ghar",
+          "meaning": "house (masculine)",
+          "script": "घर"
+        },
+        {
+          "id": "kamra",
+          "term": "kamra",
+          "meaning": "room (masculine)",
+          "script": "कमरा"
+        },
+        {
+          "id": "kitaab",
+          "term": "kitaab",
+          "meaning": "book (feminine)",
+          "script": "किताब"
+        },
+        {
+          "id": "chaabi",
+          "term": "chaabi",
+          "meaning": "key (feminine)",
+          "script": "चाबी"
+        },
+        {
+          "id": "yah",
+          "term": "yah",
+          "meaning": "this",
+          "script": "यह"
+        },
+        {
+          "id": "vah",
+          "term": "vah",
+          "meaning": "that",
+          "script": "वह"
+        }
+      ],
+      "questions": [
+        {
+          "id": "kitaab-gender",
+          "kind": "choice",
+          "prompt": "kitaab (book) does not end in -aa or -ee. How can you know that it is feminine?",
+          "options": [
+            "You have to learn it",
+            "All small things are feminine",
+            "All words that end in -b are feminine"
+          ],
+          "answer": "You have to learn it",
+          "explanation": "The ending only helps sometimes."
+        },
+        {
+          "id": "this-house",
+          "kind": "type",
+          "prompt": "Write in Hindi: This is a house.",
+          "answer": "Yah ghar hai.",
+          "explanation": "The verb hai goes last.",
+          "alsoAccept": [
+            "Yah ek ghar hai"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "mera or meri",
+      "text": "\"My\" matches the thing, not the person who owns it. A man and a woman both say meri kitaab, because kitaab is feminine.",
+      "words": [
+        {
+          "id": "mera",
+          "term": "mera",
+          "meaning": "my (with a masculine word)",
+          "script": "मेरा"
+        },
+        {
+          "id": "meri",
+          "term": "meri",
+          "meaning": "my (with a feminine word)",
+          "script": "मेरी"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Matching the thing",
+          "headers": [
+            "Meaning",
+            "Masculine",
+            "Feminine"
+          ],
+          "rows": [
+            [
+              "my",
+              "mera",
+              "meri"
+            ],
+            [
+              "your (polite)",
+              "aapka",
+              "aapki"
+            ],
+            [
+              "big",
+              "bada",
+              "badi"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "my-book",
+          "kind": "type",
+          "prompt": "Write in Hindi: my book.",
+          "answer": "meri kitaab",
+          "explanation": "kitaab is feminine, so it is meri."
+        },
+        {
+          "id": "my-house",
+          "kind": "type",
+          "prompt": "Write in Hindi: my house.",
+          "answer": "mera ghar",
+          "explanation": "ghar is masculine, so it is mera."
+        },
+        {
+          "id": "woman-room",
+          "kind": "choice",
+          "prompt": "A woman is talking about her room. What does she say?",
+          "options": [
+            "mera kamra",
+            "meri kamra"
+          ],
+          "answer": "mera kamra",
+          "explanation": "kamra is masculine. It doesn't matter who is speaking."
+        }
+      ]
+    },
+    {
+      "title": "Describe it and say no",
+      "text": "Describing words that end in -aa change the same way: bada ghar, badi kitaab. To say \"not\", put nahin just before the verb.",
+      "words": [
+        {
+          "id": "bada",
+          "term": "bada",
+          "meaning": "big (with a masculine word)",
+          "script": "बड़ा"
+        },
+        {
+          "id": "nahin",
+          "term": "nahin",
+          "meaning": "not",
+          "script": "नहीं"
+        }
+      ],
+      "questions": [
+        {
+          "id": "big-book",
+          "kind": "type",
+          "prompt": "Write in Hindi: a big book.",
+          "answer": "badi kitaab",
+          "explanation": "kitaab is feminine, so bada becomes badi.",
+          "alsoAccept": [
+            "ek badi kitaab"
+          ]
+        },
+        {
+          "id": "not-my-key",
+          "kind": "build",
+          "prompt": "Make the sentence: This is not my key.",
+          "tiles": [
+            "meri",
+            "nahin",
+            "Yah",
+            "chaabi",
+            "mera",
+            "hai",
+            "hoon"
+          ],
+          "answer": [
+            "Yah",
+            "meri",
+            "chaabi",
+            "nahin",
+            "hai"
+          ],
+          "explanation": "chaabi is feminine, and nahin goes just before hai."
+        },
+        {
+          "id": "not-my-room",
+          "kind": "type",
+          "prompt": "Write in Hindi: That is not my room.",
+          "answer": "Vah mera kamra nahin hai.",
+          "explanation": "kamra is masculine, so it is mera."
+        }
+      ]
+    }
+  ]
+}
