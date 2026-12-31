@@ -33,5 +33,7 @@ export function isDue(card: Card, today: string): boolean {
 // Right: up one box, but box 5 stays in box 5. Wrong: back to box 1.
 // The new due date counts from today, using the new box.
 export function grade(card: Card, correct: boolean, today: string): Card {
-  throw new Error("grade() is not written yet");
+  const box = correct ? (Math.min(card.box + 1, 5) as Box) : 1;
+  const due = addDays(today, DAYS_UNTIL_REVIEW[box]);
+  return { ...card, box, due };
 }
