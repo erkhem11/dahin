@@ -24,6 +24,7 @@
           "kind": "type",
           "prompt": "Write the line that turns pin 13 off.",
           "answer": "digitalWrite(13, LOW);",
+          "alsoAccept": ["digitalWrite(LED_BUILTIN, LOW);"],
           "explanation": "digitalWrite needs the pin first, then HIGH or LOW."
         }
       ]
@@ -68,6 +69,7 @@
           "kind": "type",
           "prompt": "Write the line that makes pin 13 an output.",
           "answer": "pinMode(13, OUTPUT);",
+          "alsoAccept": ["pinMode(LED_BUILTIN, OUTPUT);"],
           "explanation": "pinMode sets the direction of the pin. It usually goes in setup()."
         }
       ]
